@@ -352,6 +352,33 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
 .partners p{color:#5a5f6e;font-size:15px;margin-top:18px;font-weight:600}
 @media(min-width:900px){.projects{grid-template-columns:repeat(2,1fr)}.project img{aspect-ratio:16/10}}
 .project img{aspect-ratio:16/10}
+
+/* === identity redesign: navy #1a254e + red #9f3223, depth & motion === */
+:root{--paper:#0d1430;--wash:#141d42;--line:#2c3868;--red:#c8503c}
+body{background:radial-gradient(1100px 520px at 85% -5%,rgba(159,50,35,.34),transparent 60%),radial-gradient(900px 600px at 0% 22%,rgba(52,72,160,.4),transparent 60%),linear-gradient(180deg,#0d1430,#101939 45%,#0c1229)}
+.hero-banner{overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hero-banner img{transform:scale(1.08);will-change:transform}
+.hero h1{background:linear-gradient(92deg,#fff 30%,#f0b7a8 75%,#e07a63);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-solid{background:linear-gradient(135deg,#b0402c,#9f3223);box-shadow:0 10px 26px rgba(159,50,35,.45)}
+.project{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.project:hover{box-shadow:0 26px 54px rgba(0,0,0,.5)}
+.project img{transition:transform .5s ease}.project:hover img{transform:scale(1.05)}
+.partners li{box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .25s}
+.partners li:hover{transform:translateY(-6px) rotateX(4deg)}
+.countdown li{background:linear-gradient(160deg,#1a254e,#111a3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 34px rgba(0,0,0,.4)}
+.js .reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+/* timeline */
+.timeline{position:relative;margin:44px 0 0;padding:0;list-style:none}
+.timeline:before{content:"";position:absolute;left:19px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,#c8503c,#3d4f96)}
+.timeline li{position:relative;padding:0 0 34px 64px}
+.timeline li:before{content:"";position:absolute;left:9px;top:6px;width:23px;height:23px;border-radius:50%;background:#c8503c;border:4px solid #141d42;box-shadow:0 0 0 3px #c8503c}
+.timeline .yr{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#f0a08c;letter-spacing:.08em}
+.timeline h3{color:#fff;font-size:21px;margin:4px 0}
+.timeline p{color:var(--muted);max-width:58ch}
+.timeline img{width:min(420px,100%);aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-top:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@media(min-width:900px){.timeline:before{left:50%}.timeline li{width:50%;padding:0 56px 44px 0;text-align:right}.timeline li:nth-child(even){margin-left:50%;padding:0 0 44px 56px;text-align:left}.timeline li:before{left:auto;right:-15px}.timeline li:nth-child(even):before{left:-15px;right:auto}.timeline img{margin-inline-start:auto}.timeline li:nth-child(even) img{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.hero-banner img{transform:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -368,6 +395,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
     <nav id="siteNav" aria-label="Main">
       <a href="#about">Who we are</a>
       <a href="#now">SDC 2027</a>
+      <a href="#timeline">Timeline</a>
       <a href="#projects">Projects</a>
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
@@ -466,6 +494,21 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
     </div>
   </section>
 
+
+  <section id="timeline">
+    <div class="wrap">
+      <p class="kicker">Our journey</p>
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        <li class="reveal"><span class="yr">2023</span><h3>CornerStone begins</h3><p>Spaghetti Bridge — 1st place, 150% efficiency at HTI.</p><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge" loading="eager"></li>
+        <li class="reveal"><span class="yr">2024</span><h3>EERI HTI Student Chapter</h3><p>Official chapter from October 2024. Pearl Tower 2nd nationwide; Best Bridge Model 1st at 268.05%.</p><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower" loading="eager"></li>
+        <li class="reveal"><span class="yr">2025</span><h3>SDC 2025 — UC Berkeley</h3><p>Tori Tower: 12th of 54 in predictions, representing HTI and Egypt.</p><img src="assets/photos/berkeley2.jpg" alt="Team at SDC 2025 Berkeley" loading="eager"></li>
+        <li class="reveal"><span class="yr">2026</span><h3>Golden Line &amp; ANCHORA</h3><p>1st Resilience at Elevate &amp; Shake; ANCHORA 23rd of 47 in Architecture at SDC 2026, Portland.</p><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower" loading="eager"></li>
+        <li class="reveal"><span class="yr">2027</span><h3>SDC 2027 — Seattle</h3><p>Now designing the Izmir tower for the competition in late March 2027.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section id="projects" class="alt">
     <div class="wrap">
       <p class="kicker">2023 — 2026</p>
@@ -473,7 +516,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
       <p class="section-intro">Eight projects, as documented in the
         Team Portfolio SDC 27.</p>
       <div class="projects">
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2023 · HTI</p>
@@ -482,7 +525,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>58.3 kg carried at 0.390 kg self-weight.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · Elevate & Shake, BUE</p>
@@ -491,7 +534,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>19 floors, 160 cm balsa tower.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · ERU</p>
@@ -500,7 +543,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>186.03 kg carried by a 694 g bridge.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · YLF</p>
@@ -509,7 +552,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>Sustainable redesign; 23.88% concrete saved.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2025 · SDC 2025, UC Berkeley</p>
@@ -518,7 +561,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>19-story Kobe tower; 0% deformation in testing.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2025 · ERU</p>
@@ -527,7 +570,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>Wooden deck bridge loaded to failure.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2026 · Elevate & Shake, BUE</p>
@@ -536,7 +579,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <p>19-floor balsa tower, T = 0.35 s.</p>
           </div>
         </article>
-        <article class="project">
+        <article class="project reveal">
           <img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2026 · SDC 2026, Portland</p>
@@ -753,6 +796,26 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('.reveal, section .wrap > h2, .partners li, .team li');
+ els.forEach(function(e){e.classList.add('reveal')});
+ if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+ else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+ els.forEach(function(e){io.observe(e)});}
+ if(!reduced){
+  var hero=document.querySelector('.hero-banner img');
+  addEventListener('scroll',function(){if(hero&&scrollY<900)hero.style.transform='scale(1.08) translateY('+(scrollY*.18)+'px)'},{passive:true});
+  document.querySelectorAll('.project').forEach(function(c){
+   c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
+   c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+ }
 })();
 </script>
 </body>
