@@ -831,6 +831,74 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
  .journey-head{display:none}
 }
 
+
+/* ============================================================
+   timeline v7 — horizontal journey: spine drawn by horizontal
+   scroll, year pills on the spine, cards hanging below it in
+   an up/down rhythm, drag / swipe / buttons, 3D tilt kept.
+   President card simplified to match the leaders exactly.
+   ============================================================ */
+.journey.h-journey{margin-top:40px}
+.journey.h-journey:before,.journey.h-journey:after,.journey-head{display:none}
+.h-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.h-hint{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.h-hint b{color:var(--red)}
+.h-btns{display:flex;gap:10px}
+.h-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:18px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.h-btn:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+.h-scroll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--red) var(--line);cursor:grab;-webkit-overflow-scrolling:touch;padding:4px 2px 16px;mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.h-scroll::-webkit-scrollbar{height:6px}
+.h-scroll::-webkit-scrollbar-track{background:var(--line);border-radius:6px}
+.h-scroll::-webkit-scrollbar-thumb{background:var(--red);border-radius:6px}
+.h-scroll.dragging{cursor:grabbing;scroll-snap-type:none}
+.h-scroll:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:14px}
+.h-track{position:relative;display:flex;gap:26px;width:max-content;min-height:592px;padding:66px 34px 12px;perspective:1500px}
+.h-track:before{content:"";position:absolute;left:34px;right:34px;top:36px;height:3px;border-radius:3px;background:#d9dcea}
+.h-track:after{content:"";position:absolute;left:34px;right:34px;top:36px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--navy));transform:scaleX(var(--hprogress,.2));transform-origin:0 50%;box-shadow:0 0 14px rgba(159,50,35,.45)}
+.h-year{flex:0 0 auto;width:106px;position:relative;scroll-snap-align:start}
+.h-year span{position:absolute;top:-48px;left:50%;transform:translateX(-50%);font-size:24px;font-weight:850;color:#fff;background:linear-gradient(145deg,var(--navy),#2a376e);padding:6px 22px;border-radius:999px;box-shadow:0 14px 32px rgba(26,37,78,.32);white-space:nowrap;z-index:3}
+.h-year small{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:#fff;border:1.5px solid rgba(159,50,35,.4);padding:5px 11px;border-radius:999px;white-space:nowrap;z-index:3}
+.h-slot{flex:0 0 338px;position:relative;scroll-snap-align:start;padding-top:30px}
+.h-slot.down{padding-top:62px}
+.h-slot:before{content:"";position:absolute;left:50%;top:-30px;width:2.5px;height:60px;border-radius:3px;background:linear-gradient(180deg,var(--red),rgba(159,50,35,.12));transform:translateX(-50%)}
+.h-slot.down:before{height:92px}
+.h-slot .journey-item{width:100%;height:452px;margin:0}
+.h-slot .journey-item:before{display:none}
+.h-slot .journey-node{left:50%;right:auto;top:-39px;transform:translateX(-50%)}
+.h-slot .journey-figure{height:216px}
+.h-slot .journey-copy{padding:22px 24px 24px}
+.h-slot .journey-copy h3{font-size:23px}
+.h-slot .journey-copy p{font-size:15.5px}
+.js .h-slot .journey-item.side-left,.js .h-slot .journey-item.side-right{transform:translateY(48px) rotateX(11deg)}
+.js .h-slot .journey-item.in{transform:none}
+.h-next-slot{flex-basis:362px}
+.h-next-slot .journey-next{width:100%;height:452px;margin:0;display:flex;flex-direction:column;justify-content:center}
+.h-progress{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.h-progress i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--navy));transform:scaleX(var(--hprogress,.2));transform-origin:0 50%}
+@media(max-width:640px){
+ .h-track{gap:18px;padding:62px 20px 8px;min-height:578px}
+ .h-track:before,.h-track:after{left:20px;right:20px}
+ .h-slot{flex-basis:min(80vw,330px)}
+ .h-next-slot{flex-basis:min(84vw,350px)}
+ .h-year{width:88px}
+ .h-year span{font-size:21px;padding:5px 17px}
+ .h-hint{font-size:11px}
+ .h-btn{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .h-scroll{scroll-behavior:auto}
+ .h-track:after,.h-progress i{transform:scaleX(1)}
+}
+
+/* president: exactly like the leaders, no box, no distinction */
+.tier-president{margin-top:44px}
+.team-president li{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.team-president li:hover{transform:translateY(-6px);box-shadow:none}
+.team-president img{width:118px;height:118px;border:4px solid #fff;box-shadow:0 0 0 2px var(--navy),0 16px 34px rgba(26,37,78,.18)}
+.team-president li:hover img{box-shadow:0 0 0 3px var(--red),0 22px 44px rgba(159,50,35,.28);transform:scale(1.04)}
+.team-president strong{font-size:15px}
+.team-president span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -975,53 +1043,61 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
       <p class="kicker">Our journey · 2023 — 2027</p>
       <h2>Timeline — projects and results</h2>
       <p class="section-intro">Every project since 2023. Open any competition for its full story and results.</p>
-      <div class="journey"><span class="journey-head" aria-hidden="true"></span>
-        <div class="journey-year"><div class="journey-year-label"><span>2023</span><small>01 project</small></div><div class="journey-list">
-          <a class="journey-item side-left" data-i="0" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="journey-node" aria-hidden="true"></span>
+      <div class="journey h-journey">
+        <div class="h-controls">
+          <p class="h-hint">2023 <b>→</b> 2027 · Drag or scroll</p>
+          <div class="h-btns">
+            <button class="h-btn" id="hPrev" type="button" aria-label="Scroll timeline back">←</button>
+            <button class="h-btn" id="hNext" type="button" aria-label="Scroll timeline forward">→</button>
+          </div>
+        </div>
+        <div class="h-scroll" id="hScroll" tabindex="0" aria-label="Project timeline from 2023 to 2027. Scroll horizontally to explore.">
+          <div class="h-track">
+          <div class="h-year"><span>2023</span><small>01 project</small></div>
+          <div class="h-slot up"><a class="journey-item side-left" data-i="0" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">HTI</p><h3>Spaghetti Bridge</h3><p>1st place · 150% efficiency at HTI.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-        </div></div>
-        <div class="journey-year"><div class="journey-year-label"><span>2024</span><small>03 projects</small></div><div class="journey-list">
-          <a class="journey-item side-right" data-i="1" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-year"><span>2024</span><small>03 projects</small></div>
+          <div class="h-slot down"><a class="journey-item side-right" data-i="1" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Elevate &amp; Shake · BUE</p><h3>Pearl Tower</h3><p>2nd nationwide at Elevate &amp; Shake, BUE. 19 floors, 160 cm.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-          <a class="journey-item side-left" data-i="2" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-slot up"><a class="journey-item side-left" data-i="2" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">ERU</p><h3>Best Bridge Model</h3><p>1st place · 268.05% efficiency at ERU.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-          <a class="journey-item side-right" data-i="3" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-slot down"><a class="journey-item side-right" data-i="3" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">YLF</p><h3>Eng. Leaders Competition</h3><p>6th of 41 at YLF · 23.88% concrete saved.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-        </div></div>
-        <div class="journey-year"><div class="journey-year-label"><span>2025</span><small>02 projects</small></div><div class="journey-list">
-          <a class="journey-item side-left" data-i="4" href="projects/tori-tower-2025.html" aria-label="Tori Tower — SDC 2025 — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-year"><span>2025</span><small>02 projects</small></div>
+          <div class="h-slot up"><a class="journey-item side-left" data-i="4" href="projects/tori-tower-2025.html" aria-label="Tori Tower — SDC 2025 — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower — SDC 2025 model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">UC Berkeley</p><h3>Tori Tower — SDC 2025</h3><p>12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-          <a class="journey-item side-right" data-i="5" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-slot down"><a class="journey-item side-right" data-i="5" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">ERU</p><h3>Best Bridge Model</h3><p>3rd place at ERU.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-        </div></div>
-        <div class="journey-year"><div class="journey-year-label"><span>2026</span><small>02 projects</small></div><div class="journey-list">
-          <a class="journey-item side-left" data-i="6" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-year"><span>2026</span><small>02 projects</small></div>
+          <div class="h-slot up"><a class="journey-item side-left" data-i="6" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Elevate &amp; Shake · BUE</p><h3>Golden Line Tower</h3><p>1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate &amp; Shake, BUE.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-          <a class="journey-item side-right" data-i="7" href="projects/anchora-tower-2026.html" aria-label="ANCHORA Tower — SDC 2026 — view project"><span class="journey-node" aria-hidden="true"></span>
+          </a></div>
+          <div class="h-slot down"><a class="journey-item side-right" data-i="7" href="projects/anchora-tower-2026.html" aria-label="ANCHORA Tower — SDC 2026 — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower — SDC 2026 model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Portland</p><h3>ANCHORA Tower — SDC 2026</h3><p>23rd of 47 in Architecture at Portland.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
-          </a>
-        </div></div>
-        <div class="journey-next reveal">
+          </a></div>
+          <div class="h-slot h-next-slot"><div class="journey-next reveal">
           <p class="journey-meta">Next · 2027</p>
           <h3>SDC 2027 — Seattle</h3>
           <p>Now designing the Izmir tower for the competition in late March 2027.</p>
           <a class="journey-view" href="#now">See the countdown <i aria-hidden="true">→</i></a>
+        </div></div>
+          </div>
         </div>
+        <div class="h-progress" aria-hidden="true"><i></i></div>
       </div>
     </div>
   </section>
@@ -1305,6 +1381,52 @@ document.documentElement.classList.add('js');
      });
    });
  }
+})();
+</script>
+
+<script>
+/* Horizontal timeline: progress spine, drag-to-scroll, prev/next buttons. */
+(function(){
+ var sc=document.getElementById('hScroll'), journey=document.querySelector('.h-journey');
+ if(!sc||!journey) return;
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var ticking=false;
+ function progress(){
+   if(ticking) return; ticking=true;
+   requestAnimationFrame(function(){
+     ticking=false;
+     var max=sc.scrollWidth-sc.clientWidth;
+     var p=max>0 ? (sc.scrollLeft+sc.clientWidth)/sc.scrollWidth : 1;
+     journey.style.setProperty('--hprogress', Math.max(.04,Math.min(1,p)).toFixed(4));
+   });
+ }
+ sc.addEventListener('scroll',progress,{passive:true});
+ addEventListener('resize',progress,{passive:true});
+ progress();
+ var prev=document.getElementById('hPrev'), next=document.getElementById('hNext');
+ function step(dir){ sc.scrollBy({left:dir*Math.max(320,sc.clientWidth*.78),behavior:reduced?'auto':'smooth'}); }
+ if(prev) prev.addEventListener('click',function(){step(-1);});
+ if(next) next.addEventListener('click',function(){step(1);});
+ /* drag with mouse; suppress the click after a real drag so cards don't open */
+ var down=false,startX=0,startL=0,moved=false;
+ sc.addEventListener('pointerdown',function(e){
+   if(e.pointerType!=='mouse') return;
+   down=true;moved=false;startX=e.clientX;startL=sc.scrollLeft;
+ });
+ addEventListener('pointermove',function(e){
+   if(!down) return;
+   var dx=e.clientX-startX;
+   if(Math.abs(dx)>6){moved=true;sc.classList.add('dragging');}
+   if(moved) sc.scrollLeft=startL-dx;
+ },{passive:true});
+ addEventListener('pointerup',function(){
+   if(!down) return; down=false;
+   sc.classList.remove('dragging');
+   if(moved) setTimeout(function(){moved=false;},50);
+ });
+ sc.addEventListener('click',function(e){
+   if(moved){e.preventDefault();e.stopPropagation();}
+ },true);
 })();
 </script>
 </body>
