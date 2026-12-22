@@ -684,6 +684,153 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
  .journey-item:hover{transform:none}
 }
 
+
+/* ============================================================
+   hero v6 + timeline v6 — motion graphics & 3D.
+   Hero: layered 3D scene (photo, identity panels, swaying
+   seismic-tower SVG, floating chips) tilting with the pointer.
+   Timeline: living spine drawn by scroll, alternating cards
+   entering from their side, 3D tilt + light sweep on hover.
+   Transform/opacity only; content visible without JS.
+   ============================================================ */
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(820px 460px at 94% -10%,rgba(159,50,35,.10),transparent 62%),
+ radial-gradient(760px 560px at -8% 24%,rgba(26,37,78,.10),transparent 62%),
+ linear-gradient(rgba(26,37,78,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(26,37,78,.05) 1px,transparent 1px),
+ linear-gradient(180deg,#fffdf9,#fff);
+ background-size:auto,auto,44px 44px,44px 44px,auto;
+ padding:72px 0 96px;border-bottom:1px solid var(--line)}
+.hero-inner{align-items:center}
+.hero h1{font-size:clamp(46px,5.6vw,72px);line-height:1.02}
+.hero-copy>*{animation:heroV6In .9s cubic-bezier(.19,.75,.22,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.09s}
+.hero-copy>*:nth-child(3){animation-delay:.18s}
+.hero-copy>*:nth-child(4){animation-delay:.27s}
+@keyframes heroV6In{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.hero-scene{position:relative;perspective:1500px;padding:26px 14px 46px 40px;animation:heroV6In 1.05s .18s cubic-bezier(.19,.75,.22,1) both}
+.hero-orbit{position:absolute;border-radius:50%;pointer-events:none}
+.hero-orbit.o1{width:460px;height:460px;right:-150px;top:-130px;border:1.5px dashed rgba(26,37,78,.22);animation:orbitSpin 70s linear infinite}
+.hero-orbit.o2{width:280px;height:280px;left:-70px;bottom:-60px;border:1.5px dashed rgba(159,50,35,.28);animation:orbitSpin 52s linear infinite reverse}
+.hero-orbit i{position:absolute;top:12%;left:12%;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(159,50,35,.16)}
+.hero-orbit.o2 i{background:var(--navy);box-shadow:0 0 0 5px rgba(26,37,78,.14)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+
+.hero-3d{position:relative;transform-style:preserve-3d;will-change:transform}
+.hero-layer{position:absolute;border-radius:22px;pointer-events:none}
+.hero-layer.back{inset:20px -16px -20px 28px;background:linear-gradient(150deg,var(--navy),#2a376e);transform:translateZ(-55px) rotate(1.1deg);box-shadow:0 34px 70px rgba(26,37,78,.30)}
+.hero-layer.ring{inset:-16px 28px 20px -16px;border:2px solid rgba(159,50,35,.65);transform:translateZ(-28px) rotate(-.9deg)}
+.hero-figure{position:relative;margin:0;transform:translateZ(38px);transform-style:preserve-3d}
+.hero-figure .frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(26,37,78,.14);box-shadow:0 36px 80px rgba(26,37,78,.30)}
+.hero-figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 42%;transform:scale(1.06);will-change:transform}
+.hero-figure figcaption{position:absolute;left:16px;bottom:16px;margin:0;padding:9px 15px;border-radius:999px;background:rgba(19,27,58,.74);color:#fff;font-size:13px;font-weight:650;backdrop-filter:blur(8px)}
+.hero-figure figcaption:before{content:none}
+
+.hero-tower{position:absolute;left:-6px;bottom:-30px;width:172px;padding:14px 14px 11px;border-radius:18px;background:rgba(255,255,255,.94);border:1px solid rgba(26,37,78,.12);box-shadow:0 26px 54px rgba(26,37,78,.26);transform:translateZ(92px);backdrop-filter:blur(6px)}
+.hero-tower svg{display:block;width:100%;height:148px}
+.hero-tower p{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center}
+.hero-tower p b{color:var(--red)}
+.tower-sway{transform-origin:110px 262px;animation:towerSway 3.4s ease-in-out infinite alternate}
+@keyframes towerSway{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
+.tower-wave{stroke-dasharray:7 6;animation:waveMove 1.15s linear infinite}
+@keyframes waveMove{to{stroke-dashoffset:-26}}
+
+.hero-chip{position:absolute;display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:.02em;box-shadow:0 18px 38px rgba(26,37,78,.26);white-space:nowrap}
+.hero-chip.c1{top:-18px;right:16px;background:var(--navy);color:#fff;transform:translateZ(105px);animation:chipFloat 5.2s ease-in-out infinite}
+.hero-chip.c2{right:-4px;bottom:74px;background:#fff;color:var(--navy);border:1px solid var(--line);transform:translateZ(80px);animation:chipFloat 6.4s .7s ease-in-out infinite}
+.hero-chip .dot{width:9px;height:9px;border-radius:50%;background:#f0715d;animation:dotPulse 1.8s ease-in-out infinite}
+.hero-chip.c2 .dot{background:var(--red)}
+@keyframes chipFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,113,93,.55)}55%{box-shadow:0 0 0 8px rgba(240,113,93,0)}}
+
+@media(min-width:980px){.hero-inner{grid-template-columns:.94fr 1.06fr;gap:58px}}
+@media(max-width:640px){
+ .hero{padding:46px 0 78px}
+ .hero-scene{padding:20px 4px 58px 14px}
+ .hero-tower{width:128px;left:0;bottom:-34px;padding:10px}
+ .hero-tower svg{height:108px}
+ .hero-chip.c1{top:-14px;right:6px;font-size:12.5px;padding:8px 13px}
+ .hero-chip.c2{display:none}
+ .hero-orbit.o1{width:300px;height:300px;right:-110px;top:-90px}
+}
+
+/* ---------- timeline ---------- */
+#timeline{background:linear-gradient(180deg,#fff 0%,var(--wash) 130%);overflow:hidden}
+.journey{position:relative;display:block;margin-top:66px;--progress:0}
+.journey:before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:3px;border-radius:3px;background:#d9dcea;transform:translateX(-50%)}
+.journey:after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red),var(--navy));transform:translateX(-50%) scaleY(var(--progress));transform-origin:50% 0;box-shadow:0 0 14px rgba(159,50,35,.45)}
+.journey-head{position:absolute;left:50%;top:calc(var(--progress) * 100%);width:17px;height:17px;border-radius:50%;background:var(--red);border:3.5px solid #fff;box-shadow:0 0 0 2px var(--red),0 8px 22px rgba(159,50,35,.5);transform:translate(-50%,-50%);z-index:6;pointer-events:none}
+
+.journey-year{display:block;position:relative;padding:6px 0 30px}
+.journey-year-label{position:sticky;top:92px;z-index:7;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 8px;width:fit-content}
+.journey-year-label:after{content:none}
+.journey-year-label span{font-size:27px;font-weight:850;letter-spacing:.01em;color:#fff;background:linear-gradient(145deg,var(--navy),#2a376e);padding:7px 26px;border-radius:999px;box-shadow:0 16px 36px rgba(26,37,78,.32)}
+.journey-year-label small{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--red);background:#fff;border:1.5px solid rgba(159,50,35,.4);padding:6px 13px;border-radius:999px;box-shadow:0 10px 24px rgba(26,37,78,.12)}
+
+.journey-list{display:block;margin-top:38px;perspective:1500px}
+.journey-item{position:relative;display:flex;flex-direction:column;width:calc(50% - 60px);margin:0 0 48px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:visible;text-decoration:none;color:inherit;box-shadow:0 18px 42px rgba(26,37,78,.11);transform-style:preserve-3d;will-change:transform}
+.journey-item.side-right{margin-left:auto}
+.journey-item:before{content:"";position:absolute;top:56px;width:60px;height:2.5px;border-radius:3px;background:linear-gradient(90deg,rgba(159,50,35,.15),var(--red));right:-60px;transform-origin:100% 50%}
+.journey-item.side-right:before{right:auto;left:-60px;background:linear-gradient(90deg,var(--red),rgba(159,50,35,.15));transform-origin:0 50%}
+.journey-node{position:absolute;top:48px;right:-69px;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--red);box-shadow:0 6px 18px rgba(159,50,35,.4);z-index:5}
+.journey-item.side-right .journey-node{right:auto;left:-69px}
+.journey-item.in .journey-node{animation:nodePulse 2.6s ease-in-out infinite}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(159,50,35,.4),0 6px 18px rgba(159,50,35,.4)}55%{box-shadow:0 0 0 11px rgba(159,50,35,0),0 6px 18px rgba(159,50,35,.4)}}
+.journey-item:after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(159,50,35,.10),transparent 62%)}
+.journey-item:hover:after{opacity:1}
+.journey-item:hover{box-shadow:0 30px 64px rgba(26,37,78,.20);border-color:#c9cde2}
+
+.js .journey-item{opacity:0;transition:opacity .85s ease,transform .95s cubic-bezier(.19,.75,.22,1),box-shadow .3s,border-color .3s}
+.js .journey-item.side-left{transform:translateX(-76px) rotateY(15deg)}
+.js .journey-item.side-right{transform:translateX(76px) rotateY(-15deg)}
+.js .journey-item:before{transform:scaleX(0);transition:transform .8s .25s cubic-bezier(.19,.75,.22,1)}
+.js .journey-item.in{opacity:1;transform:none}
+.js .journey-item.in:before{transform:scaleX(1)}
+
+.journey-figure{height:272px;border-radius:20px 20px 0 0;border-bottom:1px solid var(--line);background:linear-gradient(160deg,#f8f3ef,#eff1f8);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0}
+.journey-figure img{width:auto;height:100%;max-width:100%;object-fit:contain;padding:18px;transition:transform .65s cubic-bezier(.19,.75,.22,1)}
+.journey-item:hover .journey-figure img{transform:scale(1.055) rotate(-.8deg)}
+.journey-copy{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1;transform:translateZ(26px)}
+.journey-meta{font-size:11.5px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+.journey-copy h3{font-size:24px;line-height:1.12;color:var(--navy);margin:9px 0}
+.journey-copy p{color:var(--muted);font-size:16px}
+.journey-view{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:18px;font-weight:800;color:var(--navy);font-size:15px}
+.journey-view i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);transition:background .25s,color .25s,transform .25s}
+.journey-item:hover .journey-view i{background:var(--red);border-color:var(--red);color:#fff;transform:translateX(4px) rotate(-8deg)}
+
+.journey-next{position:relative;z-index:4;width:min(780px,100%);margin:26px auto 6px;border-radius:22px;padding:42px 46px;background:linear-gradient(145deg,var(--navy),#26336b);color:#fff;box-shadow:0 30px 68px rgba(26,37,78,.34);overflow:hidden}
+.journey-next:before{content:"2027";position:absolute;right:14px;top:-30px;font-size:138px;font-weight:850;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.20)}
+.journey-next .journey-meta{color:#f0715d}
+.journey-next h3{font-size:clamp(28px,3.6vw,38px);margin:10px 0 12px;position:relative}
+.journey-next p{color:#c9cee4;max-width:50ch;position:relative}
+.journey-next .journey-view{color:#fff}
+.journey-next .journey-view i{border-color:rgba(255,255,255,.7)}
+
+@media(max-width:860px){
+ .journey:before,.journey:after{left:20px}
+ .journey-head{left:20px}
+ .journey-year-label{justify-content:flex-start;margin-left:46px;top:84px}
+ .journey-item{width:auto;margin:0 0 40px 54px}
+ .journey-item.side-right{margin-left:54px}
+ .journey-item:before,.journey-item.side-right:before{left:-34px;right:auto;width:34px;background:linear-gradient(90deg,var(--red),rgba(159,50,35,.15));transform-origin:0 50%}
+ .journey-node,.journey-item.side-right .journey-node{left:-43px;right:auto}
+ .js .journey-item.side-left,.js .journey-item.side-right{transform:translateX(54px) rotateY(-10deg)}
+ .journey-figure{height:252px}
+ .journey-next{padding:32px 26px}
+ .journey-next:before{font-size:96px;top:-20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy>*,.hero-scene,.hero-orbit,.hero-chip,.hero-chip .dot,.tower-sway,.tower-wave,.journey-item.in .journey-node{animation:none!important}
+ .hero-3d,.hero-figure img{transform:none!important}
+ .js .journey-item{opacity:1;transform:none;transition:none}
+ .js .journey-item:before{transform:scaleX(1);transition:none}
+ .journey:after{transform:translateX(-50%) scaleY(1)}
+ .journey-head{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -712,8 +859,8 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
 
 <main id="main">
 
-  <!-- Hero: plain institutional split — name and introduction beside the team photograph. -->
-  <div class="hero">
+  <!-- Hero v6: layered 3D scene — team photo, identity panels, swaying seismic tower. -->
+  <div class="hero" id="hero">
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
@@ -727,20 +874,37 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
           <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <div class="frame">
-          <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+      <div class="hero-scene" id="heroScene">
+        <span class="hero-orbit o1" aria-hidden="true"><i></i></span>
+        <span class="hero-orbit o2" aria-hidden="true"><i></i></span>
+        <div class="hero-3d" id="hero3d">
+          <span class="hero-layer back" aria-hidden="true"></span>
+          <span class="hero-layer ring" aria-hidden="true"></span>
+          <figure class="hero-figure">
+            <div class="frame">
+              <img id="heroImg" src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+              <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
+            </div>
+          </figure>
+          <div class="hero-tower" aria-hidden="true">
+          <svg viewBox="0 0 220 300" role="img" aria-label="Animated wireframe of a seismic tower model">
+            <g class="tower-sway" fill="none" stroke="#1a254e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M95 30 L70 260 M125 30 L150 260" stroke-width="3.5"/>
+              <path d="M95 30 H125 M91 68 H129 M87 106 H133 M83 144 H137 M79 182 H141 M75 220 H145 M70 260 H150"/>
+              <path d="M95 30 L129 68 M125 30 L91 68 M91 68 L133 106 M129 68 L87 106 M87 106 L137 144 M133 106 L83 144 M83 144 L141 182 M137 144 L79 182 M79 182 L145 220 M141 182 L75 220 M75 220 L150 260 M145 220 L70 260" stroke="#9f3223" stroke-width="2.2"/>
+              <path d="M110 30 V14" stroke="#9f3223" stroke-width="3.5"/>
+              <circle cx="110" cy="11" r="4.5" fill="#9f3223" stroke="none"/>
+            </g>
+            <path class="tower-wave" d="M8 278 L34 278 L46 262 L60 292 L74 266 L88 278 L132 278 L146 262 L160 292 L174 266 L188 278 L212 278" fill="none" stroke="#9f3223" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+            <p>Seismic design <b>·</b> balsa model</p>
+          </div>
+          <span class="hero-chip c1"><span class="dot" aria-hidden="true"></span>SDC 2027 · Seattle</span>
+          <span class="hero-chip c2"><span class="dot" aria-hidden="true"></span>Est. 2023 · HTI, Egypt</span>
         </div>
-        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
-      </figure>
-    </div>
-  </div>
       </div>
     </div>
-    <p class="hero-caption">Our team at SDC 2025, UC Berkeley.</p>
-    <span class="hero-scroll" aria-hidden="true">Scroll</span>
   </div>
-
 
   <section id="about">
     <div class="wrap">
@@ -811,43 +975,43 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
       <p class="kicker">Our journey · 2023 — 2027</p>
       <h2>Timeline — projects and results</h2>
       <p class="section-intro">Every project since 2023. Open any competition for its full story and results.</p>
-      <div class="journey">
-        <div class="journey-year reveal"><div class="journey-year-label"><span>2023</span><small>01 project</small></div><div class="journey-list">
-          <a class="journey-item" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project">
+      <div class="journey"><span class="journey-head" aria-hidden="true"></span>
+        <div class="journey-year"><div class="journey-year-label"><span>2023</span><small>01 project</small></div><div class="journey-list">
+          <a class="journey-item side-left" data-i="0" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">HTI</p><h3>Spaghetti Bridge</h3><p>1st place · 150% efficiency at HTI.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
         </div></div>
-        <div class="journey-year reveal"><div class="journey-year-label"><span>2024</span><small>03 projects</small></div><div class="journey-list">
-          <a class="journey-item" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project">
+        <div class="journey-year"><div class="journey-year-label"><span>2024</span><small>03 projects</small></div><div class="journey-list">
+          <a class="journey-item side-right" data-i="1" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Elevate &amp; Shake · BUE</p><h3>Pearl Tower</h3><p>2nd nationwide at Elevate &amp; Shake, BUE. 19 floors, 160 cm.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
-          <a class="journey-item" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project">
+          <a class="journey-item side-left" data-i="2" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">ERU</p><h3>Best Bridge Model</h3><p>1st place · 268.05% efficiency at ERU.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
-          <a class="journey-item" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project">
+          <a class="journey-item side-right" data-i="3" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">YLF</p><h3>Eng. Leaders Competition</h3><p>6th of 41 at YLF · 23.88% concrete saved.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
         </div></div>
-        <div class="journey-year reveal"><div class="journey-year-label"><span>2025</span><small>02 projects</small></div><div class="journey-list">
-          <a class="journey-item" href="projects/tori-tower-2025.html" aria-label="Tori Tower — SDC 2025 — view project">
+        <div class="journey-year"><div class="journey-year-label"><span>2025</span><small>02 projects</small></div><div class="journey-list">
+          <a class="journey-item side-left" data-i="4" href="projects/tori-tower-2025.html" aria-label="Tori Tower — SDC 2025 — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower — SDC 2025 model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">UC Berkeley</p><h3>Tori Tower — SDC 2025</h3><p>12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
-          <a class="journey-item" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project">
+          <a class="journey-item side-right" data-i="5" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">ERU</p><h3>Best Bridge Model</h3><p>3rd place at ERU.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
         </div></div>
-        <div class="journey-year reveal"><div class="journey-year-label"><span>2026</span><small>02 projects</small></div><div class="journey-list">
-          <a class="journey-item" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project">
+        <div class="journey-year"><div class="journey-year-label"><span>2026</span><small>02 projects</small></div><div class="journey-list">
+          <a class="journey-item side-left" data-i="6" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Elevate &amp; Shake · BUE</p><h3>Golden Line Tower</h3><p>1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate &amp; Shake, BUE.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
-          <a class="journey-item" href="projects/anchora-tower-2026.html" aria-label="ANCHORA Tower — SDC 2026 — view project">
+          <a class="journey-item side-right" data-i="7" href="projects/anchora-tower-2026.html" aria-label="ANCHORA Tower — SDC 2026 — view project"><span class="journey-node" aria-hidden="true"></span>
             <figure class="journey-figure"><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower — SDC 2026 model" loading="eager" decoding="async"></figure>
             <div class="journey-copy"><p class="journey-meta">Portland</p><h3>ANCHORA Tower — SDC 2026</h3><p>23rd of 47 in Architecture at Portland.</p><span class="journey-view">View project <i aria-hidden="true">→</i></span></div>
           </a>
@@ -1046,6 +1210,101 @@ document.documentElement.classList.add('js');
    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
    c.addEventListener('pointerleave',function(){c.style.transform=''});
   });
+ }
+})();
+</script>
+
+<script>
+/* Hero 3D tilt + parallax, timeline scroll-drawn spine, card entrance & tilt.
+   Transform/opacity only, rAF-throttled, off for reduced motion / touch. */
+(function(){
+ var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine = matchMedia('(pointer: fine)').matches;
+
+ /* --- hero tilt with inertia --- */
+ var hero = document.getElementById('hero'),
+     scene = document.getElementById('hero3d'),
+     img = document.getElementById('heroImg');
+ if (hero && scene && !reduced && fine) {
+   var tx=0, ty=0, cx=0, cy=0, raf=null, active=false;
+   function loop(){
+     cx += (tx-cx)*.075; cy += (ty-cy)*.075;
+     scene.style.transform = 'rotateY('+cx.toFixed(3)+'deg) rotateX('+cy.toFixed(3)+'deg)';
+     if (img) img.style.transform = 'scale(1.06) translate('+(-cx*1.6).toFixed(2)+'px,'+(cy*1.6).toFixed(2)+'px)';
+     if (Math.abs(tx-cx)>.01 || Math.abs(ty-cy)>.01 || active) raf=requestAnimationFrame(loop);
+     else raf=null;
+   }
+   function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+   hero.addEventListener('pointermove', function(e){
+     var r=hero.getBoundingClientRect();
+     tx = ((e.clientX-r.left)/r.width - .5) * 11;
+     ty = -((e.clientY-r.top)/r.height - .5) * 8;
+     active=true; kick();
+   }, {passive:true});
+   hero.addEventListener('pointerleave', function(){ tx=0; ty=0; active=false; kick(); });
+ }
+
+ /* --- timeline: spine progress + hero scroll parallax --- */
+ var journey = document.querySelector('.journey');
+ var ticking=false;
+ function onScroll(){
+   if (ticking) return; ticking=true;
+   requestAnimationFrame(function(){
+     ticking=false;
+     if (journey) {
+       var r=journey.getBoundingClientRect(), vh=innerHeight;
+       var p=(vh*.72 - r.top) / Math.max(1, r.height);
+       p=Math.max(0, Math.min(1, p));
+       journey.style.setProperty('--progress', p.toFixed(4));
+     }
+     if (hero && !reduced) {
+       var y=Math.min(scrollY, 700);
+       var copy=hero.querySelector('.hero-copy'), sc=document.getElementById('heroScene');
+       if (copy) copy.style.translate='0 '+(y*.05)+'px';
+       if (sc) sc.style.translate='0 '+(y*-.035)+'px';
+     }
+   });
+ }
+ addEventListener('scroll', onScroll, {passive:true});
+ addEventListener('resize', onScroll, {passive:true});
+ onScroll();
+
+ /* --- timeline card entrance --- */
+ var items=document.querySelectorAll('.journey-item');
+ if (reduced || !('IntersectionObserver' in window)) {
+   items.forEach(function(e){ e.classList.add('in'); });
+ } else {
+   var io=new IntersectionObserver(function(en){
+     en.forEach(function(x){
+       if (x.isIntersecting){
+         x.target.style.transitionDelay = ((+x.target.dataset.i % 2) * 90) + 'ms';
+         x.target.classList.add('in');
+         io.unobserve(x.target);
+         setTimeout(function(){ x.target.style.transitionDelay='0ms'; }, 1200);
+       }
+     });
+   }, {threshold:.16, rootMargin:'0px 0px -6% 0px'});
+   items.forEach(function(e){ io.observe(e); });
+ }
+
+ /* --- timeline card 3D tilt + light sweep --- */
+ if (!reduced && fine) {
+   items.forEach(function(card){
+     card.addEventListener('pointerenter', function(){
+       card.style.transition='transform .18s ease-out, box-shadow .3s, border-color .3s';
+     });
+     card.addEventListener('pointermove', function(e){
+       var r=card.getBoundingClientRect(),
+           x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+       card.style.setProperty('--mx', (x*100)+'%');
+       card.style.setProperty('--my', (y*100)+'%');
+       card.style.transform='perspective(1100px) rotateY('+((x-.5)*9).toFixed(2)+'deg) rotateX('+(-(y-.5)*9).toFixed(2)+'deg) translateY(-6px)';
+     }, {passive:true});
+     card.addEventListener('pointerleave', function(){
+       card.style.transition='transform .55s cubic-bezier(.19,.75,.22,1), box-shadow .3s, border-color .3s';
+       card.style.transform='';
+     });
+   });
  }
 })();
 </script>
