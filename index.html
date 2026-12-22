@@ -341,6 +341,17 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
 .countdown span{display:block;margin-top:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .now-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media(min-width:900px){.now-grid{grid-template-columns:1fr 1.2fr;align-items:start}}
+
+/* restructure: hero photo, who we are, big sponsors/projects */
+.hero{padding:0 0 44px}
+.hero-banner{position:relative;margin:0 0 36px}
+.hero-banner img{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 62%}
+.hero-banner figcaption{position:absolute;inset-inline:0;bottom:0;margin:0;padding:34px 20px 14px;color:#fff;background:linear-gradient(transparent,rgba(10,14,32,.82));font-size:14px;text-align:center}
+.partners li{flex:1 1 260px;background:#fff;color:#1c1e26;text-align:center;padding:34px 24px}
+.partners img{height:88px;max-width:240px;margin:0 auto;background:#fff;padding:0}
+.partners p{color:#5a5f6e;font-size:15px;margin-top:18px;font-weight:600}
+@media(min-width:900px){.projects{grid-template-columns:repeat(2,1fr)}.project img{aspect-ratio:16/10}}
+.project img{aspect-ratio:16/10}
 </style>
 </head>
 <body>
@@ -355,8 +366,8 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
     <button class="menu-btn" id="menuBtn" aria-expanded="false"
             aria-controls="siteNav" aria-label="Open menu">&#9776;</button>
     <nav id="siteNav" aria-label="Main">
+      <a href="#about">Who we are</a>
       <a href="#now">SDC 2027</a>
-      <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
@@ -371,6 +382,7 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
 
   <!-- Hero: the chapter name is the headline. Nothing else. -->
   <div class="hero">
+    <figure class="hero-banner"><img src="assets/photos/berkeley2.jpg" alt="EERI HTI team with Egypt flags at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async"><figcaption>EERI HTI team at SDC 2025, UC Berkeley — representing HTI and Egypt.</figcaption></figure>
     <div class="wrap">
       <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
       <h1>EERI HTI Student Chapter</h1>
@@ -387,47 +399,22 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
         <li><strong>268%</strong><span>peak bridge efficiency</span></li>
         <li><strong>16</strong><span>members, 2026/27</span></li>
       </ul>
-      <figure class="hero-photo">
-        <img src="assets/photos/portfolio-anchora.jpg" alt="EERI HTI competition model" fetchpriority="high" decoding="async">
-        <figcaption>Competition model, season 2025/26.</figcaption>
-      </figure>
     </div>
   </div>
 
 
-  <section id="now" class="now-section" aria-labelledby="now-title">
-    <div class="wrap">
-      <p class="kicker">Now · Season 2026/27</p>
-      <h2 id="now-title">Now: SDC 2027 — Izmir</h2>
-      <div class="now-grid">
-        <div>
-          <p>The team is currently designing and building a balsa-wood tower representing a building in Izmir, Türkiye, for the EERI Undergraduate Seismic Design Competition in Seattle in late March 2027.</p>
-          <p style="margin-top:12px">Competition begins 23 March 2027.</p>
-          <div class="now-links">
-            <a class="btn btn-ghost" href="https://www.eeri.org/get-involved/student-chapters" target="_blank" rel="noopener">EERI Student Chapters</a>
-            <a class="btn btn-ghost" href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
-          </div>
-        </div>
-        <ul class="countdown" aria-label="Time remaining until SDC 2027 begins on 23 March 2027">
-          <li><strong id="cd-days">--</strong><span>Days</span></li>
-          <li><strong id="cd-hours">--</strong><span>Hours</span></li>
-          <li><strong id="cd-minutes">--</strong><span>Minutes</span></li>
-          <li><strong id="cd-seconds">--</strong><span>Seconds</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section id="about">
     <div class="wrap">
-      <p class="kicker">About</p>
-      <h2>About the chapter</h2>
+      <p class="kicker">Who we are</p>
+      <h2>Who we are</h2>
       <div class="about-grid">
         <div>
-          <p>The chapter began in May 2023 as CornerStone, a Civil
-            Engineering student team at the Higher Technological
-            Institute. In October 2024 it became the official EERI
-            HTI Student Chapter.</p>
+          <p>We are Civil Engineering and Architecture students at the
+            Higher Technological Institute (HTI), 10th of Ramadan City.
+            The team began in May 2023 as CornerStone, and in October
+            2024 became the official EERI HTI Student Chapter,
+            representing HTI and Egypt in the EERI Undergraduate
+            Seismic Design Competition (SDC).</p>
           <p>Members design, analyse and fabricate balsa towers and
             bridges, then test them under load and on the shake table.
             Modelling is done in ETABS, SAP2000, AutoCAD and Revit.</p>
@@ -451,6 +438,29 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
             <div><strong>Eng. Noha Al-Shafaey</strong>
               <span>Architectural Advisor</span></div>
           </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="now" class="now-section" aria-labelledby="now-title">
+    <div class="wrap">
+      <p class="kicker">Now · Season 2026/27</p>
+      <h2 id="now-title">Now: SDC 2027 — Izmir</h2>
+      <div class="now-grid">
+        <div>
+          <p>The team is currently designing and building a balsa-wood tower representing a building in Izmir, Türkiye, for the EERI Undergraduate Seismic Design Competition in Seattle in late March 2027.</p>
+          <p style="margin-top:12px">Competition begins 23 March 2027.</p>
+          <div class="now-links">
+            <a class="btn btn-ghost" href="https://www.eeri.org/get-involved/student-chapters" target="_blank" rel="noopener">EERI Student Chapters</a>
+            <a class="btn btn-ghost" href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
+          </div>
+        </div>
+        <ul class="countdown" aria-label="Time remaining until SDC 2027 begins on 23 March 2027">
+          <li><strong id="cd-days">--</strong><span>Days</span></li>
+          <li><strong id="cd-hours">--</strong><span>Hours</span></li>
+          <li><strong id="cd-minutes">--</strong><span>Minutes</span></li>
+          <li><strong id="cd-seconds">--</strong><span>Seconds</span></li>
         </ul>
       </div>
     </div>
@@ -648,8 +658,9 @@ img{background:#232e55;opacity:1!important;visibility:visible!important}
 
   <section id="partners" class="alt">
     <div class="wrap">
-      <p class="kicker">Partners</p>
-      <h2>Partners</h2>
+      <p class="kicker">Sponsors &amp; partners</p>
+      <h2>Our sponsors and partners</h2>
+      <p class="section-intro">Companies that have supported the chapter in recent seasons.</p>
       <ul class="partners">
         <li>
           <img src="assets/sponsors/csi.png" alt="CSI" loading="eager">
