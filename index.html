@@ -980,6 +980,60 @@ header .btn-solid:hover{background:#fff;border-color:#fff;color:#121a33}
 @media(max-width:380px){.brand span{display:none}.hero-actions .btn{flex:1 1 auto;text-align:center}}
 @media(prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}.hero-photo img{transition:none}}
 
+
+/* ============================================================
+   hero v10 — as in Abdulrahman's reference screenshot: dark
+   navy header, navy-to-pale-salmon gradient hero, white
+   EERI HTI + salmon Student Chapter, Apply to Join /
+   Partner With Us, seismogram wave along the bottom, with
+   the team photo integrated on the right.
+   ============================================================ */
+header{background:#141d3a;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff;font-weight:750}
+.brand img{background:#fff;border-radius:8px;padding:3px;width:40px;height:40px}
+header nav a{color:#d7dae8}
+header nav a:hover{color:#fff}
+header .btn-solid{background:#9f3223;border-color:#9f3223;color:#fff}
+header .btn-solid:hover{background:#fff;border-color:#fff;color:#141d3a}
+.menu-btn{border-color:rgba(255,255,255,.3);color:#fff}
+header nav.open{background:#141d3a}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:84px 0 118px;border-bottom:0;background:
+ linear-gradient(100deg,#131c38 0%,#273156 34%,#67657c 58%,#c2948e 82%,#e2b2a5 100%)}
+.hero-grid2{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;display:grid;gap:46px;align-items:center}
+.hero .eyebrow{font-family:var(--font);font-size:13px;font-weight:750;letter-spacing:.16em;color:#f08a72;margin:0 0 20px}
+.hero h1{font-size:clamp(46px,6vw,78px);font-weight:850;letter-spacing:-.02em;line-height:1.04;color:#fff;max-width:11ch}
+.hero h1 .salmon{color:#f08a72}
+.hero-sub{margin-top:26px;font-size:clamp(17px,2vw,20px);font-weight:650;line-height:1.55;color:#fff;text-shadow:0 2px 18px rgba(19,28,56,.35)}
+.hero-actions{margin-top:34px}
+.hero .btn{border-radius:999px;padding:14px 28px;font-weight:700}
+.hero .btn-solid{background:#9f3223;border-color:#9f3223;color:#fff;box-shadow:0 16px 36px rgba(19,28,56,.35)}
+.hero .btn-solid:hover{background:#fff;border-color:#fff;color:#141d3a}
+.hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.hero .btn-ghost:hover{background:#fff;border-color:#fff;color:#141d3a}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 42%;border-radius:18px;border:1px solid rgba(255,255,255,.45);box-shadow:0 36px 80px rgba(19,28,56,.42)}
+.hero-photo figcaption{margin-top:12px;font-size:13.5px;color:#3d3654;font-weight:600}
+.hero-wave2{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(1120px,94%);height:92px;z-index:1;pointer-events:none}
+.hero-wave2 path{fill:none;stroke:#f08a72;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.92;stroke-dasharray:2600;stroke-dashoffset:2600;animation:waveDraw 2.6s .4s cubic-bezier(.22,.61,.21,1) forwards}
+@keyframes waveDraw{to{stroke-dashoffset:0}}
+.hero-copy2>*,.hero-photo{animation:heroV9In .85s cubic-bezier(.19,.75,.22,1) both}
+.hero-copy2>*:nth-child(2){animation-delay:.08s}
+.hero-copy2>*:nth-child(3){animation-delay:.16s}
+.hero-copy2>*:nth-child(4){animation-delay:.24s}
+.hero-photo{animation-delay:.2s}
+@media(min-width:980px){.hero-grid2{grid-template-columns:1.05fr .95fr;gap:60px}}
+@media(max-width:640px){
+ .hero{padding:52px 0 104px}
+ .hero-grid2{width:calc(100% - 32px);gap:36px}
+ .hero-photo figcaption{color:#e8e4f2}
+ .hero-wave2{height:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy2>*,.hero-photo{animation:none}
+ .hero-wave2 path{stroke-dashoffset:0;animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1008,24 +1062,25 @@ header .btn-solid:hover{background:#fff;border-color:#fff;color:#121a33}
 
 <main id="main">
 
-  <!-- Hero v9: reverted to the first published proposal B design. -->
+  <!-- Hero v10: reference design — navy-to-salmon gradient, seismogram, team photo. -->
   <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
-      <h1>EERI HTI Student Chapter</h1>
-      <p class="lede">Civil Engineering and Architecture students at HTI,
-        10th of Ramadan City. We design, build and test scale structures
-        for earthquake-engineering competitions.</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#timeline">Projects &amp; results</a>
-        <a class="btn btn-ghost"
-           href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
+    <div class="hero-grid2">
+      <div class="hero-copy2">
+        <p class="eyebrow">Official EERI Student Chapter</p>
+        <h1>EERI HTI <span class="salmon">Student Chapter</span></h1>
+        <p class="hero-sub">Earthquake Engineering Research Institute<br>
+          Higher Technological Institute · 10th of Ramadan City</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Apply to Join</a>
+          <a class="btn btn-ghost" href="#join">Partner With Us</a>
+        </div>
       </div>
       <figure class="hero-photo">
         <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
         <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
       </figure>
     </div>
+    <svg class="hero-wave2" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L40 58 L70 62 L100 57 L130 61 L160 59 L190 63 L220 56 L250 60 L280 58 L305 66 L325 44 L345 78 L365 30 L385 92 L405 48 L425 70 L445 38 L465 84 L485 52 L505 64 L525 34 L545 88 L565 46 L585 72 L605 42 L625 80 L645 54 L665 66 L690 50 L715 68 L740 56 L765 62 L790 58 L820 61 L850 57 L880 60 L910 59 L940 61 L970 58 L1000 60 L1030 59 L1060 61 L1090 58 L1120 60 L1150 59 L1200 60"/></svg>
   </div>
 
   <section id="about">
