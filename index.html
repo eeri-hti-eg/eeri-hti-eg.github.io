@@ -333,6 +333,63 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 @media(min-width:800px){.advisors{grid-template-columns:repeat(3,1fr)}}
 .advisors-heading{margin:34px 0 16px;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 @media(min-width:900px){.about-grid{grid-template-columns:1fr}.advisors-heading{grid-column:1/-1}.advisors{grid-column:1/-1}}
+
+/* hero v3 — editorial stage: oversized name over a wide photograph */
+.hero{padding:46px 0 70px;overflow:hidden;background:
+ radial-gradient(900px 460px at 88% -12%,rgba(159,50,35,.09),transparent 64%),
+ radial-gradient(760px 520px at -8% 18%,rgba(26,37,78,.09),transparent 64%),
+ linear-gradient(180deg,#fffdf9 0%,var(--paper) 72%)}
+.hero-stage{width:min(1240px,100% - 40px);margin-inline:auto;position:relative}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hero-meta .eyebrow{margin:0}
+.hero-meta-note{font-size:12.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:end}
+.hero-title-wrap{position:relative;z-index:3;padding-top:34px;pointer-events:none}
+.hero-wave{position:absolute;z-index:-1;left:34%;top:8px;width:min(760px,72vw);height:150px;opacity:.34}
+.hero-wave path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:heroWave 2.4s .35s cubic-bezier(.22,.61,.21,1) forwards}
+.hero h1{max-width:none;font-size:clamp(58px,10.4vw,142px);line-height:.88;letter-spacing:-.045em;font-weight:880}
+.hero-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero-line-inner{display:block;transform:translateY(112%);animation:heroLine 1.05s cubic-bezier(.19,.75,.22,1) forwards}
+.hero-line:nth-child(2) .hero-line-inner{animation-delay:.13s}
+.hero h1 .h-grey{font-weight:760;letter-spacing:-.038em}
+.hero-photo{position:relative;z-index:1;margin:-34px 0 0;border-radius:30px;overflow:hidden;box-shadow:0 38px 90px rgba(26,37,78,.24);background:#dfe3ef;clip-path:inset(0 0 100% 0 round 30px);animation:heroPhoto 1.25s .28s cubic-bezier(.19,.75,.22,1) forwards}
+.hero-photo:before,.hero-photo:after{display:none;content:none}
+.hero-photo img{width:100%;height:clamp(430px,62vh,650px);object-fit:cover;object-position:center 43%;border-radius:0;box-shadow:none;transform:scale(1.07);will-change:transform}
+.hero-photo figcaption{position:absolute;z-index:2;left:22px;bottom:22px;max-width:calc(100% - 44px);padding:11px 16px;border:1px solid rgba(255,255,255,.38);border-radius:999px;color:#fff;background:rgba(26,37,78,.72);backdrop-filter:blur(10px);font-size:13.5px;font-weight:650;text-align:start}
+.hero .eyebrow,.hero h1,.hero .lede,.hero-actions{animation:none}
+.hero-under{display:grid;gap:26px;align-items:end;padding-top:34px}
+.hero .lede{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.62;max-width:58ch}
+.hero-actions{margin:0}
+@keyframes heroLine{to{transform:translateY(0)}}
+@keyframes heroPhoto{to{clip-path:inset(0 0 0 0 round 30px)}}
+@keyframes heroWave{to{stroke-dashoffset:0}}
+.hero-meta,.hero-under{opacity:0;transform:translateY(16px);animation:heroFade .9s cubic-bezier(.19,.75,.22,1) forwards}
+.hero-under{animation-delay:.72s}
+@keyframes heroFade{to{opacity:1;transform:none}}
+@media(min-width:900px){
+ .hero{padding-top:58px}
+ .hero-under{grid-template-columns:minmax(0,1fr) auto;gap:64px}
+ .hero-actions{justify-content:flex-end;padding-bottom:4px}
+}
+@media(max-width:700px){
+ .hero{padding:30px 0 54px}
+ .hero-stage{width:calc(100% - 28px)}
+ .hero-meta{align-items:flex-start}
+ .hero-meta-note{display:none}
+ .hero-title-wrap{padding-top:26px}
+ .hero h1{font-size:clamp(52px,16.5vw,76px);line-height:.92}
+ .hero-wave{left:18%;top:0;width:92vw;height:110px;opacity:.24}
+ .hero-photo{margin-top:-16px;border-radius:22px;clip-path:inset(0 0 100% 0 round 22px)}
+ .hero-photo img{height:min(58vh,520px);min-height:390px;object-position:center 42%}
+ .hero-photo figcaption{left:14px;bottom:14px;padding:9px 13px;font-size:12.5px}
+ .hero-under{padding-top:28px}
+ .hero-actions .btn{flex:1 1 150px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-line-inner,.hero-meta,.hero-under{opacity:1;transform:none;animation:none}
+ .hero-photo{clip-path:none;animation:none}
+ .hero-photo img{transform:none}
+ .hero-wave path{stroke-dashoffset:0;animation:none}
+}
 </style>
 </head>
 <body>
@@ -361,12 +418,27 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 
 <main id="main">
 
-  <!-- Hero: the chapter name is the headline. Nothing else. -->
+  <!-- Hero: chapter name as an editorial stage over the team photograph. -->
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
-        <h1><span class="h-red">EERI</span> <span class="h-navy">HTI</span> <span class="h-grey">Student Chapter</span></h1>
+    <div class="hero-stage">
+      <div class="hero-meta">
+        <p class="eyebrow">Official EERI Student Chapter</p>
+        <p class="hero-meta-note">Est. 2023 · HTI · Egypt</p>
+      </div>
+      <div class="hero-title-wrap">
+        <svg class="hero-wave" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 82 H150 L178 82 L196 48 L216 116 L236 62 L252 82 H390 L414 82 L432 28 L456 132 L478 70 L494 82 H760"/>
+        </svg>
+        <h1 aria-label="EERI HTI Student Chapter">
+          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner"><span class="h-red">EERI</span> <span class="h-navy">HTI</span></span></span>
+          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner h-grey">Student Chapter</span></span>
+        </h1>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
+      </figure>
+      <div class="hero-under">
         <p class="lede">Civil Engineering and Architecture students at HTI,
           10th of Ramadan City. We design, build and test scale structures
           for earthquake-engineering competitions.</p>
@@ -375,10 +447,6 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
           <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
         </div>
       </div>
-      <figure class="hero-banner">
-        <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
-        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
-      </figure>
     </div>
   </div>
 
@@ -619,8 +687,22 @@ document.documentElement.classList.add('js');
  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
  els.forEach(function(e){io.observe(e)});}
  if(!reduced){
-  var hero=document.querySelector('.hero-banner img');
-  addEventListener('scroll',function(){if(hero&&scrollY<900)hero.style.transform='scale(1.08) translateY('+(scrollY*.18)+'px)'},{passive:true});
+  var hero=document.querySelector('.hero-photo img');
+  if(hero){
+   var heroTarget=0,heroCurrent=0,heroTicking=false;
+   var heroFrame=function(){
+    heroCurrent+=(heroTarget-heroCurrent)*.075;
+    if(Math.abs(heroTarget-heroCurrent)<.08)heroCurrent=heroTarget;
+    hero.style.transform='scale(1.055) translateY('+heroCurrent.toFixed(2)+'px)';
+    if(heroCurrent!==heroTarget)requestAnimationFrame(heroFrame);else heroTicking=false;
+   };
+   var heroScroll=function(){
+    heroTarget=Math.max(0,Math.min(scrollY,720))*.026;
+    if(!heroTicking){heroTicking=true;requestAnimationFrame(heroFrame);}
+   };
+   addEventListener('scroll',heroScroll,{passive:true});
+   heroScroll();
+  }
   document.querySelectorAll('.project').forEach(function(c){
    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
    c.addEventListener('pointerleave',function(){c.style.transform=''});
