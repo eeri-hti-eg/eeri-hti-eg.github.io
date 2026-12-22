@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="EERI HTI Student Chapter">
 <meta property="og:description" content="Earthquake-engineering student team at HTI, Egypt — SDC competitors since 2025.">
-<meta property="og:image" content="https://eeri-hti.me/assets/photos/hero.jpg">
+<meta property="og:image" content="https://eeri-hti.me/assets/photos/portfolio-anchora.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -19,6 +19,7 @@
 "url":"https://eeri-hti.me/",
 "parentOrganization":"Earthquake Engineering Research Institute",
 "location":"Higher Technological Institute, 10th of Ramadan City, Egypt"}
+
 </script>
 <style>
 
@@ -327,6 +328,19 @@ nav a { padding-block: 6px; }
   .project { break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* SDC 2027 now + image visibility */
+img{background:#232e55;opacity:1!important;visibility:visible!important}
+.partners img{background:#fff;border-radius:6px;padding:6px}
+.now-section{background:#182242;border-block:1px solid var(--line)}
+.now-grid{display:grid;gap:28px;margin-top:18px}
+.now-grid p{color:var(--muted);max-width:62ch}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.countdown li{background:#121a33;border:1px solid var(--line);border-radius:10px;padding:18px 8px;text-align:center}
+.countdown strong{display:block;font-size:clamp(28px,6vw,44px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.countdown span{display:block;margin-top:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.now-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(min-width:900px){.now-grid{grid-template-columns:1fr 1.2fr;align-items:start}}
 </style>
 </head>
 <body>
@@ -341,10 +355,12 @@ nav a { padding-block: 6px; }
     <button class="menu-btn" id="menuBtn" aria-expanded="false"
             aria-controls="siteNav" aria-label="Open menu">&#9776;</button>
     <nav id="siteNav" aria-label="Main">
+      <a href="#now">SDC 2027</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
+      <a href="#join">Join / Sponsor</a>
     </nav>
     <a class="btn btn-solid btn-small"
        href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
@@ -363,8 +379,7 @@ nav a { padding-block: 6px; }
         for earthquake-engineering competitions.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#projects">Projects &amp; results</a>
-        <a class="btn btn-ghost"
-           href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
+        <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
       </div>
       <ul class="stats">
         <li><strong>8</strong><span>projects since 2023</span></li>
@@ -378,6 +393,30 @@ nav a { padding-block: 6px; }
       </figure>
     </div>
   </div>
+
+
+  <section id="now" class="now-section" aria-labelledby="now-title">
+    <div class="wrap">
+      <p class="kicker">Now · Season 2026/27</p>
+      <h2 id="now-title">Now: SDC 2027 — Izmir</h2>
+      <div class="now-grid">
+        <div>
+          <p>The team is currently designing and building a balsa-wood tower representing a building in Izmir, Türkiye, for the EERI Undergraduate Seismic Design Competition in Seattle in late March 2027.</p>
+          <p style="margin-top:12px">Competition begins 23 March 2027.</p>
+          <div class="now-links">
+            <a class="btn btn-ghost" href="https://www.eeri.org/get-involved/student-chapters" target="_blank" rel="noopener">EERI Student Chapters</a>
+            <a class="btn btn-ghost" href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
+          </div>
+        </div>
+        <ul class="countdown" aria-label="Time remaining until SDC 2027 begins on 23 March 2027">
+          <li><strong id="cd-days">--</strong><span>Days</span></li>
+          <li><strong id="cd-hours">--</strong><span>Hours</span></li>
+          <li><strong id="cd-minutes">--</strong><span>Minutes</span></li>
+          <li><strong id="cd-seconds">--</strong><span>Seconds</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section id="about">
     <div class="wrap">
@@ -396,27 +435,24 @@ nav a { padding-block: 6px; }
         <ul class="advisors">
           <li>
             <img src="assets/advisors/Dr.Mohamed%20Fahmy_General%20Supervisor.jpg"
-                 alt="Dr. Mohamed Fahmy" loading="lazy" decoding="async">
+                 alt="Dr. Mohamed Fahmy" loading="eager" decoding="async">
             <div><strong>Dr. Mohamed Fahmy</strong>
               <span>General &amp; Structural Advisor</span></div>
           </li>
           <li>
             <img src="assets/advisors/Dr.Maysa%20Ali_Architectural%20Committee%20Advisor.jpeg"
-                 alt="Dr. Maysa Ali" loading="lazy" decoding="async">
+                 alt="Dr. Maysa Ali" loading="eager" decoding="async">
             <div><strong>Dr. Maysa Ali</strong>
               <span>Architectural Advisor</span></div>
           </li>
           <li>
             <img src="assets/advisors/Eng.Noha%20Al-Shafaey_Architectural%20Committee%20Advisor.jpeg"
-                 alt="Eng. Noha Al-Shafaey" loading="lazy" decoding="async">
+                 alt="Eng. Noha Al-Shafaey" loading="eager" decoding="async">
             <div><strong>Eng. Noha Al-Shafaey</strong>
               <span>Architectural Advisor</span></div>
           </li>
         </ul>
       </div>
-      <p class="now"><strong>Season 2026/27 —</strong> preparing a balsa
-        tower for the EERI Seismic Design Competition, SDC 2027 in
-        Seattle, representing a building in Izmir, Türkiye.</p>
     </div>
   </section>
 
@@ -428,7 +464,7 @@ nav a { padding-block: 6px; }
         Team Portfolio SDC 27.</p>
       <div class="projects">
         <article class="project">
-          <img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2023 · HTI</p>
             <h3>Spaghetti Bridge</h3>
@@ -437,7 +473,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · Elevate & Shake, BUE</p>
             <h3>Pearl Tower</h3>
@@ -446,7 +482,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · ERU</p>
             <h3>Best Bridge Model</h3>
@@ -455,7 +491,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2024 · YLF</p>
             <h3>Eng. Leaders Competition</h3>
@@ -464,7 +500,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2025 · SDC 2025, UC Berkeley</p>
             <h3>Tori Tower</h3>
@@ -473,7 +509,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2025 · ERU</p>
             <h3>Best Bridge Model</h3>
@@ -482,7 +518,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2026 · Elevate & Shake, BUE</p>
             <h3>Golden Line Tower</h3>
@@ -491,7 +527,7 @@ nav a { padding-block: 6px; }
           </div>
         </article>
         <article class="project">
-          <img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="lazy" decoding="async">
+          <img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="eager" decoding="async">
           <div class="project-body">
             <p class="meta">2026 · SDC 2026, Portland</p>
             <h3>ANCHORA Tower</h3>
@@ -509,82 +545,82 @@ nav a { padding-block: 6px; }
       <h2>Team</h2>
       <ul class="team">
         <li>
-          <img src="assets/team/Abdulrahman%20Hussam_President.jpg" alt="Abdulrahman Hussam" loading="lazy" decoding="async">
+          <img src="assets/team/Abdulrahman%20Hussam_President.jpg" alt="Abdulrahman Hussam" loading="eager" decoding="async">
           <strong>Abdulrahman Hussam</strong>
           <span>President</span>
         </li>
         <li>
-          <img src="assets/team/Ahmed%20Tarek_Structural%20Team%20Captain.jpg" alt="Ahmed Tarek" loading="lazy" decoding="async">
+          <img src="assets/team/Ahmed%20Tarek_Structural%20Team%20Captain.jpg" alt="Ahmed Tarek" loading="eager" decoding="async">
           <strong>Ahmed Tarek</strong>
           <span>Structural Captain</span>
         </li>
         <li>
-          <img src="assets/team/Mahmoud.jpeg" alt="Mahmoud Tarek" loading="lazy" decoding="async">
+          <img src="assets/team/Mahmoud.jpeg" alt="Mahmoud Tarek" loading="eager" decoding="async">
           <strong>Mahmoud Tarek</strong>
           <span>Architecture Captain</span>
         </li>
         <li>
-          <img src="assets/team/Ahmed%20Nabil%20Ibrahim_Public%20Relations%20Lead.jpg" alt="Ahmed Nabil Ibrahim" loading="lazy" decoding="async">
+          <img src="assets/team/Ahmed%20Nabil%20Ibrahim_Public%20Relations%20Lead.jpg" alt="Ahmed Nabil Ibrahim" loading="eager" decoding="async">
           <strong>Ahmed Nabil Ibrahim</strong>
           <span>Public Relations Lead</span>
         </li>
         <li>
-          <img src="assets/team/Ibrahim.jpeg" alt="Ibrahim Hatem" loading="lazy" decoding="async">
+          <img src="assets/team/Ibrahim.jpeg" alt="Ibrahim Hatem" loading="eager" decoding="async">
           <strong>Ibrahim Hatem</strong>
           <span>Logistics Lead</span>
         </li>
         <li>
-          <img src="assets/team/Menna.jpeg" alt="Menna Elshazly" loading="lazy" decoding="async">
+          <img src="assets/team/Menna.jpeg" alt="Menna Elshazly" loading="eager" decoding="async">
           <strong>Menna Elshazly</strong>
           <span>Creative & Visual Lead</span>
         </li>
         <li>
-          <img src="assets/team/Sara.jpg" alt="Sara Ahmed Ghanem" loading="lazy" decoding="async">
+          <img src="assets/team/Sara.jpg" alt="Sara Ahmed Ghanem" loading="eager" decoding="async">
           <strong>Sara Ahmed Ghanem</strong>
           <span>Architecture</span>
         </li>
         <li>
-          <img src="assets/team/Zyad.jpg" alt="Zyad Abo Youssef" loading="lazy" decoding="async">
+          <img src="assets/team/Zyad.jpg" alt="Zyad Abo Youssef" loading="eager" decoding="async">
           <strong>Zyad Abo Youssef</strong>
           <span>Fabrication</span>
         </li>
         <li>
-          <img src="assets/team/Hassan.jpg" alt="Hassan Awd Allah" loading="lazy" decoding="async">
+          <img src="assets/team/Hassan.jpg" alt="Hassan Awd Allah" loading="eager" decoding="async">
           <strong>Hassan Awd Allah</strong>
           <span>Fabrication</span>
         </li>
         <li>
-          <img src="assets/team/shaher%20ramadan.jpg" alt="Shaher Ramadan" loading="lazy" decoding="async">
+          <img src="assets/team/shaher%20ramadan.jpg" alt="Shaher Ramadan" loading="eager" decoding="async">
           <strong>Shaher Ramadan</strong>
           <span>Structural</span>
         </li>
         <li>
-          <img src="assets/team/El-Sayed.jpg" alt="El-Sayed Taher" loading="lazy" decoding="async">
+          <img src="assets/team/El-Sayed.jpg" alt="El-Sayed Taher" loading="eager" decoding="async">
           <strong>El-Sayed Taher</strong>
           <span>Architecture</span>
         </li>
         <li>
-          <img src="assets/team/Eylaf.jpg" alt="Eylaf Gad" loading="lazy" decoding="async">
+          <img src="assets/team/Eylaf.jpg" alt="Eylaf Gad" loading="eager" decoding="async">
           <strong>Eylaf Gad</strong>
           <span>Creative & Visual</span>
         </li>
         <li>
-          <img src="assets/team/Malk.jpg" alt="Malk Mahmoud" loading="lazy" decoding="async">
+          <img src="assets/team/Malk.jpg" alt="Malk Mahmoud" loading="eager" decoding="async">
           <strong>Malk Mahmoud</strong>
           <span>Creative & Visual</span>
         </li>
         <li>
-          <img src="assets/team/Mareez.jpg" alt="Mareez Melad" loading="lazy" decoding="async">
+          <img src="assets/team/Mareez.jpg" alt="Mareez Melad" loading="eager" decoding="async">
           <strong>Mareez Melad</strong>
           <span>Architecture</span>
         </li>
         <li>
-          <img src="assets/team/Mostafa.jpg" alt="Mostafa Amin" loading="lazy" decoding="async">
+          <img src="assets/team/Mostafa.jpg" alt="Mostafa Amin" loading="eager" decoding="async">
           <strong>Mostafa Amin</strong>
           <span>Fabrication</span>
         </li>
         <li>
-          <img src="assets/team/Omnia.jpg" alt="Omnia Ahmed" loading="lazy" decoding="async">
+          <img src="assets/team/Omnia.jpg" alt="Omnia Ahmed" loading="eager" decoding="async">
           <strong>Omnia Ahmed</strong>
           <span>Architecture</span>
         </li>
@@ -592,19 +628,19 @@ nav a { padding-block: 6px; }
       <div class="alumni">
         <h3>Alumni</h3>
         <ul class="alumni-grid">
-          <li><img src="assets/alumni/moazz.jpg" alt="Moazz Al-Maasry" loading="lazy" decoding="async"><strong>Moazz Al-Maasry</strong></li>
-          <li><img src="assets/alumni/mostafa.jpg" alt="Mostafa Abdellatief" loading="lazy" decoding="async"><strong>Mostafa Abdellatief</strong></li>
-          <li><img src="assets/alumni/abdulaziz.jpg" alt="Abdulaziz Saeed" loading="lazy" decoding="async"><strong>Abdulaziz Saeed</strong></li>
-          <li><img src="assets/alumni/ahmed.jpg" alt="Ahmed Saber" loading="lazy" decoding="async"><strong>Ahmed Saber</strong></li>
-          <li><img src="assets/alumni/imam.jpg" alt="Mohamed Imam" loading="lazy" decoding="async"><strong>Mohamed Imam</strong></li>
-          <li><img src="assets/alumni/karim.jpg" alt="Karim Elfouly" loading="lazy" decoding="async"><strong>Karim Elfouly</strong></li>
-          <li><img src="assets/alumni/osama.jpg" alt="Osama Safwat" loading="lazy" decoding="async"><strong>Osama Safwat</strong></li>
-          <li><img src="assets/alumni/halaly.jpg" alt="Mahmoud Helaly" loading="lazy" decoding="async"><strong>Mahmoud Helaly</strong></li>
-          <li><img src="assets/alumni/abdullah.jpg" alt="Abdullah Khaled" loading="lazy" decoding="async"><strong>Abdullah Khaled</strong></li>
-          <li><img src="assets/alumni/hajar.jpg" alt="Hajar Ehab" loading="lazy" decoding="async"><strong>Hajar Ehab</strong></li>
-          <li><img src="assets/alumni/nada.jpg" alt="Nada Osama" loading="lazy" decoding="async"><strong>Nada Osama</strong></li>
-          <li><img src="assets/alumni/haya.jpg" alt="Haya Maged" loading="lazy" decoding="async"><strong>Haya Maged</strong></li>
-          <li><img src="assets/alumni/menna.jpg" alt="Menna Okasha" loading="lazy" decoding="async"><strong>Menna Okasha</strong></li>
+          <li><img src="assets/alumni/moazz.jpg" alt="Moazz Al-Maasry" loading="eager" decoding="async"><strong>Moazz Al-Maasry</strong></li>
+          <li><img src="assets/alumni/mostafa.jpg" alt="Mostafa Abdellatief" loading="eager" decoding="async"><strong>Mostafa Abdellatief</strong></li>
+          <li><img src="assets/alumni/abdulaziz.jpg" alt="Abdulaziz Saeed" loading="eager" decoding="async"><strong>Abdulaziz Saeed</strong></li>
+          <li><img src="assets/alumni/ahmed.jpg" alt="Ahmed Saber" loading="eager" decoding="async"><strong>Ahmed Saber</strong></li>
+          <li><img src="assets/alumni/imam.jpg" alt="Mohamed Imam" loading="eager" decoding="async"><strong>Mohamed Imam</strong></li>
+          <li><img src="assets/alumni/karim.jpg" alt="Karim Elfouly" loading="eager" decoding="async"><strong>Karim Elfouly</strong></li>
+          <li><img src="assets/alumni/osama.jpg" alt="Osama Safwat" loading="eager" decoding="async"><strong>Osama Safwat</strong></li>
+          <li><img src="assets/alumni/halaly.jpg" alt="Mahmoud Helaly" loading="eager" decoding="async"><strong>Mahmoud Helaly</strong></li>
+          <li><img src="assets/alumni/abdullah.jpg" alt="Abdullah Khaled" loading="eager" decoding="async"><strong>Abdullah Khaled</strong></li>
+          <li><img src="assets/alumni/hajar.jpg" alt="Hajar Ehab" loading="eager" decoding="async"><strong>Hajar Ehab</strong></li>
+          <li><img src="assets/alumni/nada.jpg" alt="Nada Osama" loading="eager" decoding="async"><strong>Nada Osama</strong></li>
+          <li><img src="assets/alumni/haya.jpg" alt="Haya Maged" loading="eager" decoding="async"><strong>Haya Maged</strong></li>
+          <li><img src="assets/alumni/menna.jpg" alt="Menna Okasha" loading="eager" decoding="async"><strong>Menna Okasha</strong></li>
         </ul>
       </div>
     </div>
@@ -616,20 +652,20 @@ nav a { padding-block: 6px; }
       <h2>Partners</h2>
       <ul class="partners">
         <li>
-          <img src="assets/sponsors/csi.png" alt="CSI" loading="lazy">
+          <img src="assets/sponsors/csi.png" alt="CSI" loading="eager">
           <p>Anchor Sponsor, SDC 2026</p>
         </li>
         <li>
-          <img src="assets/sponsors/egyptair.png" alt="EgyptAir" loading="lazy">
+          <img src="assets/sponsors/egyptair.png" alt="EgyptAir" loading="eager">
           <p>Transportation Partner, SDC 2026</p>
         </li>
         <li>
-          <img src="assets/sponsors/econstruct.png" alt="e.construct" loading="lazy">
+          <img src="assets/sponsors/econstruct.png" alt="e.construct" loading="eager">
           <p>Anchor Sponsor, SDC 2025</p>
         </li>
       </ul>
 
-      <div class="join-grid">
+      <div class="join-grid" id="join">
         <div class="join-card">
           <h3>Become a Sponsor</h3>
           <p>Sponsorship covers balsa and fabrication materials,
@@ -657,6 +693,7 @@ nav a { padding-block: 6px; }
       <a href="https://facebook.com/eeri.hti">Facebook</a>
       <a href="https://instagram.com/eeri.hti">Instagram</a>
       <a href="https://linkedin.com/company/eeri-hti">LinkedIn</a>
+      <a href="https://www.eeri.org/get-involved/student-chapters" target="_blank" rel="noopener">EERI Student Chapters</a>
       <a href="https://linktr.ee/eeri.hti">Linktree</a>
     </nav>
     <p>© 2026 EERI HTI Student Chapter</p>
@@ -683,6 +720,28 @@ nav a { padding-block: 6px; }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setOpen(false);
   });
+})();
+
+// Countdown to SDC 2027, 23 March 2027 (Seattle, Pacific Time).
+(function () {
+  var target = new Date('2027-03-23T00:00:00-07:00').getTime();
+  var ids = ['cd-days','cd-hours','cd-minutes','cd-seconds'];
+  var els = ids.map(function(id){ return document.getElementById(id); });
+  if (els.indexOf(null) !== -1) return;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var sec = Math.floor(diff % 60000 / 1000);
+    els[0].textContent = d;
+    els[1].textContent = pad(h);
+    els[2].textContent = pad(m);
+    els[3].textContent = pad(sec);
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
