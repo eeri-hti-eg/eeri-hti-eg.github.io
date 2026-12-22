@@ -404,6 +404,158 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 .team-president strong{font-size:16px}
 .team-president span{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
 .partners .partner-static{display:block;text-align:center;padding:38px 26px 30px}.partners .partner-static p:after{content:""}
+
+/* hero v4 — cinematic full-bleed photograph, calm identity panel */
+.hero{
+  position:relative;
+  isolation:isolate;
+  min-height:min(820px,calc(100svh - 66px));
+  padding:0;
+  overflow:hidden;
+  background:#101936;
+  color:#fff;
+}
+.hero-photo{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  margin:0;
+  border-radius:0;
+  overflow:hidden;
+  background:#101936;
+  box-shadow:none;
+  clip-path:none;
+  animation:none;
+}
+.hero-photo img{
+  width:100%;
+  height:100%;
+  min-height:inherit;
+  object-fit:cover;
+  object-position:61% 42%;
+  border-radius:0;
+  box-shadow:none;
+  transform:scale(1.055);
+  filter:saturate(1.04) contrast(1.02);
+  will-change:transform;
+}
+.hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(13,20,48,.94) 0%,rgba(16,25,61,.86) 34%,rgba(16,25,61,.38) 58%,rgba(16,25,61,.04) 82%),
+    linear-gradient(0deg,rgba(10,16,40,.78) 0%,rgba(10,16,40,.18) 42%,transparent 68%),
+    linear-gradient(180deg,rgba(10,16,40,.28),transparent 34%);
+}
+.hero-inner{
+  width:min(1320px,100% - 64px);
+  min-height:inherit;
+  margin-inline:auto;
+  display:flex;
+  align-items:flex-end;
+  padding:76px 0 64px;
+}
+.hero-copy{max-width:680px}
+.hero .eyebrow{
+  margin:0 0 22px;
+  color:#fff;
+  letter-spacing:.17em;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+.hero .eyebrow:before{width:46px;background:#d95b47}
+.hero h1{
+  max-width:9ch;
+  font-size:clamp(58px,7.2vw,104px);
+  line-height:.94;
+  letter-spacing:-.035em;
+  font-weight:850;
+  color:#fff;
+  text-wrap:balance;
+  text-shadow:0 5px 34px rgba(0,0,0,.38);
+}
+.hero h1 .h-red{color:#f0715d}
+.hero h1 .h-navy{color:#fff}
+.hero h1 .h-grey{color:#d6d9e6;font-weight:760}
+.hero .lede{
+  max-width:54ch;
+  margin-top:26px;
+  color:rgba(255,255,255,.9);
+  font-size:clamp(17px,1.55vw,20px);
+  line-height:1.65;
+  text-shadow:0 2px 20px rgba(0,0,0,.45);
+}
+.hero-actions{margin-top:34px}
+.hero .btn{padding:14px 26px;backdrop-filter:blur(8px)}
+.hero .btn-solid{background:var(--red);border-color:var(--red);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.hero .btn-solid:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.72);color:#fff}
+.hero .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.hero-caption{
+  position:absolute;
+  right:32px;
+  bottom:28px;
+  z-index:2;
+  margin:0;
+  padding:9px 14px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  background:rgba(13,20,48,.48);
+  color:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  font-size:13px;
+  font-weight:650;
+  letter-spacing:.01em;
+}
+.hero-scroll{
+  position:absolute;
+  right:38px;
+  top:50%;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:rgba(255,255,255,.82);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  writing-mode:vertical-rl;
+}
+.hero-scroll:after{content:"";width:1px;height:58px;background:linear-gradient(rgba(255,255,255,.9),transparent)}
+.hero-copy>*{animation:heroV4In .95s cubic-bezier(.19,.75,.22,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.1s}
+.hero-copy>*:nth-child(3){animation-delay:.2s}
+.hero-copy>*:nth-child(4){animation-delay:.3s}
+.hero-caption,.hero-scroll{animation:heroV4Fade 1.1s .45s ease both}
+@keyframes heroV4In{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroV4Fade{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){
+  .hero{min-height:720px}
+  .hero-photo img{object-position:58% 38%}
+  .hero-shade{background:
+    linear-gradient(0deg,rgba(10,16,40,.94) 0%,rgba(13,20,48,.78) 42%,rgba(13,20,48,.18) 72%,rgba(13,20,48,.08) 100%),
+    linear-gradient(90deg,rgba(13,20,48,.58),transparent 72%)}
+  .hero-inner{width:calc(100% - 40px);padding:64px 0 82px}
+  .hero-copy{max-width:620px}
+  .hero-scroll{display:none}
+  .hero-caption{right:20px;bottom:22px}
+}
+@media(max-width:560px){
+  .hero{min-height:680px}
+  .hero-photo img{object-position:60% 34%}
+  .hero-inner{width:calc(100% - 32px);padding:52px 0 78px}
+  .hero .eyebrow{font-size:11.5px;letter-spacing:.13em;margin-bottom:18px}
+  .hero h1{font-size:clamp(50px,15vw,68px);line-height:.96}
+  .hero .lede{font-size:16.5px;margin-top:21px}
+  .hero-actions{margin-top:28px}
+  .hero-actions .btn{flex:1 1 150px;text-align:center;padding-inline:18px}
+  .hero-caption{right:16px;bottom:18px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy>*,.hero-caption,.hero-scroll{opacity:1;transform:none;animation:none}
+  .hero-photo img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -432,27 +584,17 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 
 <main id="main">
 
-  <!-- Hero: chapter name as an editorial stage over the team photograph. -->
+  <!-- Hero: cinematic full-bleed team photograph with a calm identity overlay. -->
   <div class="hero">
-    <div class="hero-stage">
-      <div class="hero-meta">
-        <p class="eyebrow">Official EERI Student Chapter</p>
-        <p class="hero-meta-note">Est. 2023 · HTI · Egypt</p>
-      </div>
-      <div class="hero-title-wrap">
-        <svg class="hero-wave" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0 82 H150 L178 82 L196 48 L216 116 L236 62 L252 82 H390 L414 82 L432 28 L456 132 L478 70 L494 82 H760"/>
-        </svg>
-        <h1 aria-label="EERI HTI Student Chapter">
-          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner"><span class="h-red">EERI</span> <span class="h-navy">HTI</span></span></span>
-          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner h-grey">Student Chapter</span></span>
-        </h1>
-      </div>
-      <figure class="hero-photo">
-        <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
-        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
-      </figure>
-      <div class="hero-under">
+    <figure class="hero-photo">
+      <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
+        <h1><span class="h-red">EERI</span> <span class="h-navy">HTI</span><br>
+          <span class="h-grey">Student Chapter</span></h1>
         <p class="lede">Civil Engineering and Architecture students at HTI,
           10th of Ramadan City. We design, build and test scale structures
           for earthquake-engineering competitions.</p>
@@ -462,6 +604,8 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
         </div>
       </div>
     </div>
+    <p class="hero-caption">Our team at SDC 2025, UC Berkeley.</p>
+    <span class="hero-scroll" aria-hidden="true">Scroll</span>
   </div>
 
 
