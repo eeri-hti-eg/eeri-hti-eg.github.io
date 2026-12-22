@@ -599,6 +599,91 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
  .journey-next{padding:30px 26px}
  .journey-next:before{font-size:104px;top:-18px}
 }
+
+/* ============================================================
+   v5 — institutional direction (after Cal Seismic / USC EERI /
+   university chapter sites): calm light ground, plain split hero
+   with the photo in its own frame, projects as a clean card grid
+   grouped by year. No overlays, no giant type, no gimmicks.
+   ============================================================ */
+/* header: quiet white bar, thin rule, navy text */
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(26,37,78,.04)}
+.bar{min-height:70px}
+.brand{font-size:16.5px}
+nav a{font-size:14.5px;font-weight:600;color:#454a63}
+header .btn-small{border-radius:8px;padding:9px 20px;box-shadow:none}
+header .btn-solid{background:var(--red);border-color:var(--red)}
+header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
+
+/* hero: text left, framed photo right, on white */
+.hero{background:#fff;color:var(--ink);min-height:0;padding:64px 0 72px;overflow:visible;border-bottom:1px solid var(--line)}
+.hero-inner{width:min(var(--wrap),100% - 40px);min-height:0;margin-inline:auto;padding:0;display:grid;gap:40px;align-items:center}
+.hero-copy{max-width:560px}
+.hero .eyebrow{color:var(--red);text-shadow:none;margin:0 0 18px;font-size:12.5px}
+.hero .eyebrow:before{width:34px;background:var(--red)}
+.hero h1{max-width:none;font-size:clamp(42px,5.2vw,64px);line-height:1.04;letter-spacing:-.02em;font-weight:820;color:var(--navy);text-shadow:none}
+.hero h1 .h-red{color:var(--red)}
+.hero h1 .h-navy{color:var(--navy)}
+.hero h1 .h-grey{color:#7a7f96;font-weight:700}
+.hero .lede{color:var(--muted);text-shadow:none;font-size:18px;line-height:1.65;margin-top:22px;max-width:52ch}
+.hero-actions{margin-top:32px}
+.hero .btn{border-radius:8px;padding:13px 26px;backdrop-filter:none}
+.hero .btn-solid{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none}
+.hero .btn-solid:hover{background:var(--red);border-color:var(--red);color:#fff}
+.hero .btn-ghost{background:#fff;border-color:#c9ccdd;color:var(--navy)}
+.hero .btn-ghost:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero-figure{margin:0}
+.hero-figure .frame{border-radius:14px;overflow:hidden;box-shadow:0 24px 54px rgba(26,37,78,.18);border:1px solid var(--line)}
+.hero-figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 42%;display:block;transform:none;filter:none}
+.hero-figure figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.hero-figure figcaption:before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px;flex:none}
+.hero-copy>*,.hero-figure{animation:heroV5In .8s cubic-bezier(.22,.61,.21,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.07s}
+.hero-copy>*:nth-child(3){animation-delay:.14s}
+.hero-copy>*:nth-child(4){animation-delay:.21s}
+.hero-figure{animation-delay:.16s}
+@keyframes heroV5In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:980px){.hero-inner{grid-template-columns:1fr 1.08fr;gap:64px}.hero{padding:76px 0 84px}}
+@media(max-width:560px){
+ .hero{padding:44px 0 54px}
+ .hero-inner{width:calc(100% - 32px);gap:32px}
+ .hero h1{font-size:clamp(38px,11vw,48px)}
+ .hero .lede{font-size:16.5px}
+ .hero-actions .btn{flex:1 1 150px;text-align:center}
+}
+
+/* timeline: year groups, clean project cards (portfolio grid) */
+#timeline{background:#fff}
+.journey{margin-top:44px;border-bottom:0;display:grid;gap:54px}
+.journey-year{display:block;padding:0;border-top:0}
+.journey-year-label{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.journey-year-label span{font-size:26px;line-height:1;font-weight:820;letter-spacing:-.01em;color:var(--navy);-webkit-text-stroke:0}
+.journey-year-label small{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.journey-year-label:after{content:"";flex:1;height:1px;background:var(--line)}
+.journey-list{display:grid;gap:22px}
+.journey-item{display:flex;flex-direction:column;gap:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.22,.61,.21,1),box-shadow .3s,border-color .3s}
+.journey-item:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(26,37,78,.14);border-color:#cfd2e4}
+.journey-figure{height:250px;border-radius:0;background:linear-gradient(160deg,#f8f3ef,#eff1f8);box-shadow:none;border-bottom:1px solid var(--line)}
+.journey-figure img{padding:14px}
+.journey-item:hover .journey-figure img{transform:scale(1.03)}
+.journey-copy{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.journey-meta{font-size:11.5px}
+.journey-copy h3{font-size:21px;margin:8px 0 8px}
+.journey-copy p{font-size:15.5px;max-width:none}
+.journey-view{margin-top:auto;padding-top:16px;font-size:14.5px}
+.journey-view i{width:30px;height:30px;border-width:1.5px;font-size:14px}
+.journey-next{border-radius:14px;padding:34px;margin:0;box-shadow:none}
+.journey-next:before{content:none}
+.journey-next h3{font-size:clamp(26px,3.4vw,36px)}
+@media(min-width:700px){.journey-list{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.journey-list{grid-template-columns:repeat(3,1fr)}.journey-figure{height:235px}}
+@media(max-width:560px){.journey{gap:42px}.journey-figure{height:240px}.journey-next{padding:28px 24px}}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy>*,.hero-figure{opacity:1;transform:none;animation:none}
+ .journey-item,.journey-figure img{transition:none}
+ .journey-item:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -627,12 +712,8 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 
 <main id="main">
 
-  <!-- Hero: cinematic full-bleed team photograph with a calm identity overlay. -->
+  <!-- Hero: plain institutional split — name and introduction beside the team photograph. -->
   <div class="hero">
-    <figure class="hero-photo">
-      <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
-    </figure>
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
@@ -645,6 +726,15 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
           <a class="btn btn-solid" href="#timeline">Projects &amp; results</a>
           <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
         </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="frame">
+          <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
+      </figure>
+    </div>
+  </div>
       </div>
     </div>
     <p class="hero-caption">Our team at SDC 2025, UC Berkeley.</p>
@@ -952,22 +1042,6 @@ document.documentElement.classList.add('js');
  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
  els.forEach(function(e){io.observe(e)});}
  if(!reduced){
-  var hero=document.querySelector('.hero-photo img');
-  if(hero){
-   var heroTarget=0,heroCurrent=0,heroTicking=false;
-   var heroFrame=function(){
-    heroCurrent+=(heroTarget-heroCurrent)*.075;
-    if(Math.abs(heroTarget-heroCurrent)<.08)heroCurrent=heroTarget;
-    hero.style.transform='scale(1.055) translateY('+heroCurrent.toFixed(2)+'px)';
-    if(heroCurrent!==heroTarget)requestAnimationFrame(heroFrame);else heroTicking=false;
-   };
-   var heroScroll=function(){
-    heroTarget=Math.max(0,Math.min(scrollY,720))*.026;
-    if(!heroTicking){heroTicking=true;requestAnimationFrame(heroFrame);}
-   };
-   addEventListener('scroll',heroScroll,{passive:true});
-   heroScroll();
-  }
   document.querySelectorAll('.project').forEach(function(c){
    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
    c.addEventListener('pointerleave',function(){c.style.transform=''});
