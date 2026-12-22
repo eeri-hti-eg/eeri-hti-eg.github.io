@@ -258,6 +258,22 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
  .project,.timeline .card{break-inside:avoid}
  a{text-decoration:none}
 }
+
+/* project images: full model, never cropped */
+.project .ph{display:flex;align-items:center;justify-content:center;height:350px;background:linear-gradient(160deg,#f6f0ec,#eceef6);overflow:hidden;text-decoration:none}
+.project .ph img{width:auto;height:100%;max-width:100%;aspect-ratio:auto;object-fit:contain;padding:14px}
+.project:hover .ph img{transform:scale(1.045)}
+.project .view{display:inline-block;margin-top:14px;font-weight:800;color:var(--red);text-decoration:none}
+.project .view:hover{color:var(--navy)}
+.timeline img{height:330px;object-fit:contain;background:linear-gradient(160deg,#f6f0ec,#eceef6);padding:12px}
+/* contact */
+.contact-card{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:var(--shadow);display:grid;gap:26px;position:relative;overflow:hidden}
+.contact-card:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(159,50,35,.16),transparent 68%)}
+.contact-mail{font-size:clamp(24px,4.6vw,40px);font-weight:850;color:var(--navy);text-decoration:none;letter-spacing:-.01em;word-break:break-all}
+.contact-mail:hover{color:var(--red)}
+.contact-card p{color:var(--muted);max-width:56ch;position:relative;z-index:1}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+@media(max-width:560px){.contact-card{padding:28px 24px}.project .ph{height:300px}}
 </style>
 </head>
 <body>
@@ -279,6 +295,7 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
       <a href="#join">Join / Sponsor</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-solid btn-small"
        href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
@@ -396,75 +413,83 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
         Team Portfolio SDC 27.</p>
       <div class="projects">
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/spaghetti-bridge-2023.html" aria-label="View project"><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2023 · HTI</p>
             <h3>Spaghetti Bridge</h3>
             <p class="result">1st · 150% efficiency</p>
             <p>58.3 kg carried at 0.390 kg self-weight.</p>
+            <a class="view" href="projects/spaghetti-bridge-2023.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/pearl-tower-2024.html" aria-label="View project"><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2024 · Elevate & Shake, BUE</p>
             <h3>Pearl Tower</h3>
             <p class="result">2nd nationwide</p>
             <p>19 floors, 160 cm balsa tower.</p>
+            <a class="view" href="projects/pearl-tower-2024.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/best-bridge-model-2024.html" aria-label="View project"><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2024 · ERU</p>
             <h3>Best Bridge Model</h3>
             <p class="result">1st · 268.05% efficiency</p>
             <p>186.03 kg carried by a 694 g bridge.</p>
+            <a class="view" href="projects/best-bridge-model-2024.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/eng-leaders-2024.html" aria-label="View project"><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2024 · YLF</p>
             <h3>Eng. Leaders Competition</h3>
             <p class="result">6th of 41</p>
             <p>Sustainable redesign; 23.88% concrete saved.</p>
+            <a class="view" href="projects/eng-leaders-2024.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/tori-tower-2025.html" aria-label="View project"><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2025 · SDC 2025, UC Berkeley</p>
             <h3>Tori Tower</h3>
             <p class="result">12th of 54 · predictions</p>
             <p>19-story Kobe tower; 0% deformation in testing.</p>
+            <a class="view" href="projects/tori-tower-2025.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/best-bridge-model-2025.html" aria-label="View project"><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2025 · ERU</p>
             <h3>Best Bridge Model</h3>
             <p class="result">3rd place</p>
             <p>Wooden deck bridge loaded to failure.</p>
+            <a class="view" href="projects/best-bridge-model-2025.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/golden-line-tower-2026.html" aria-label="View project"><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2026 · Elevate & Shake, BUE</p>
             <h3>Golden Line Tower</h3>
             <p class="result">1st Resilience · 2nd Efficiency · 2nd Seismic</p>
             <p>19-floor balsa tower, T = 0.35 s.</p>
+            <a class="view" href="projects/golden-line-tower-2026.html">View project →</a>
           </div>
         </article>
         <article class="project reveal">
-          <div class="ph"><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="eager" decoding="async"></div>
+          <a class="ph" href="projects/anchora-tower-2026.html" aria-label="View project"><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="eager" decoding="async"></a>
           <div class="project-body">
             <p class="meta">2026 · SDC 2026, Portland</p>
             <h3>ANCHORA Tower</h3>
             <p class="result">23rd of 47 · Architecture</p>
             <p>Mega-braced tower, T₁ = 0.34 s.</p>
+            <a class="view" href="projects/anchora-tower-2026.html">View project →</a>
           </div>
         </article>
       </div>
@@ -620,6 +645,21 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
             No previous experience required.</p>
           <a class="btn btn-solid"
              href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Apply to Join</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Contact the chapter</h2>
+      <div class="contact-card reveal">
+        <p>For sponsorship, partnerships, invitations and questions about the chapter, write to us at:</p>
+        <a class="contact-mail" href="mailto:eeri@hti.edu.eg">eeri@hti.edu.eg</a>
+        <div class="contact-links">
+          <a class="btn btn-solid" href="mailto:eeri@hti.edu.eg">Send an email</a>
+          <a class="btn btn-ghost" href="https://linktr.ee/eeri.hti">All our links</a>
         </div>
       </div>
     </div>
