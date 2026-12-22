@@ -924,6 +924,62 @@ footer{background:rgba(242,243,248,.82)}
  background-size:auto,auto,44px 44px,44px 44px,auto}
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
+
+/* ============================================================
+   hero v9 — header & hero reverted to the first published
+   proposal B (commit 0a7c57a, 2026-12-22): dark navy blueprint
+   header/hero, chapter name as the headline, wide photo below.
+   Stat cards (removed later at his request) are NOT restored;
+   team hero.jpg and current nav/links are kept.
+   ============================================================ */
+header{background:rgba(18,26,51,.94);border-bottom:1px solid #2b3763;box-shadow:none}
+.bar{min-height:64px}
+.brand{color:#fff;font-weight:700;font-size:16px}
+.brand img{width:38px;height:38px}
+header nav a{color:#a7aec7;font-size:15px;font-weight:400}
+header nav a:hover{color:#fff}
+header nav a:after{background:#e07a63}
+.menu-btn{border-color:#2b3763;background:transparent;color:#fff;border-radius:10px}
+header nav.open{background:#121a33;border-bottom-color:#2b3763}
+header nav.open a{color:#e8ebf5}
+header .btn-small{border-radius:999px;padding:9px 18px}
+header .btn-solid{background:#e07a63;border-color:#e07a63;color:#fff;box-shadow:none}
+header .btn-solid:hover{background:#fff;border-color:#fff;color:#121a33}
+
+.hero{padding:76px 0 56px;overflow:hidden;color:#e8ebf5;border-bottom:0;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180' viewBox='0 0 360 180'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 42 Q45 16 90 42 T180 42 T270 42 T360 42' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.6'/%3E%3Cpath d='M0 102 Q45 74 90 102 T180 102 T270 102 T360 102' stroke='%23e07a63' stroke-opacity='.07' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+ #121a33;
+ background-size:360px 180px,44px 44px,44px 44px,auto}
+.hero .eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.14em;color:#e07a63;margin:0 0 16px}
+.hero .eyebrow:before{content:none}
+.hero h1{font-size:clamp(42px,9vw,76px);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#fff;max-width:12ch}
+.hero .lede{margin-top:20px;font-size:clamp(17px,2.4vw,20px);color:#a7aec7;max-width:56ch}
+.hero-actions{margin-top:28px}
+.hero .btn{border-radius:999px;padding:12px 22px;font-weight:600;backdrop-filter:none}
+.hero .btn-solid{background:#e07a63;border-color:#e07a63;color:#fff;box-shadow:none}
+.hero .btn-solid:hover{background:#fff;border-color:#fff;color:#121a33}
+.hero .btn-ghost{background:transparent;border-color:#8b96bd;color:#fff}
+.hero .btn-ghost:hover{background:#fff;border-color:#fff;color:#121a33}
+.hero-photo{position:relative;margin:40px 0 0;border-radius:10px;overflow:visible;box-shadow:none;clip-path:none;animation:none;background:transparent}
+.hero-photo img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center 42%;border-radius:10px;transform:none;filter:none;box-shadow:none;transition:transform .6s cubic-bezier(.19,.75,.22,1)}
+.hero-photo:hover img{transform:scale(1.012)}
+.hero-photo figcaption{position:static;margin-top:10px;padding:0;background:none;border:0;backdrop-filter:none;font-size:13.5px;font-weight:400;color:#a7aec7}
+.hero .wrap>*{animation:heroV9In .85s cubic-bezier(.19,.75,.22,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.08s}
+.hero .wrap>*:nth-child(3){animation-delay:.16s}
+.hero .wrap>*:nth-child(4){animation-delay:.24s}
+.hero .wrap>*:nth-child(5){animation-delay:.34s}
+@keyframes heroV9In{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+ .hero{padding:40px 0 44px}
+ .hero-photo img{aspect-ratio:4/3}
+ .brand span{font-size:14.5px}.brand img{width:32px;height:32px}
+}
+@media(max-width:380px){.brand span{display:none}.hero-actions .btn{flex:1 1 auto;text-align:center}}
+@media(prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}.hero-photo img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -952,50 +1008,23 @@ footer{background:rgba(242,243,248,.82)}
 
 <main id="main">
 
-  <!-- Hero v6: layered 3D scene — team photo, identity panels, swaying seismic tower. -->
-  <div class="hero" id="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
-        <h1><span class="h-red">EERI</span> <span class="h-navy">HTI</span><br>
-          <span class="h-grey">Student Chapter</span></h1>
-        <p class="lede">Civil Engineering and Architecture students at HTI,
-          10th of Ramadan City. We design, build and test scale structures
-          for earthquake-engineering competitions.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#timeline">Projects &amp; results</a>
-          <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
-        </div>
+  <!-- Hero v9: reverted to the first published proposal B design. -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Official EERI Student Chapter · Est. 2023</p>
+      <h1>EERI HTI Student Chapter</h1>
+      <p class="lede">Civil Engineering and Architecture students at HTI,
+        10th of Ramadan City. We design, build and test scale structures
+        for earthquake-engineering competitions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#timeline">Projects &amp; results</a>
+        <a class="btn btn-ghost"
+           href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
       </div>
-      <div class="hero-scene" id="heroScene">
-        <span class="hero-orbit o1" aria-hidden="true"><i></i></span>
-        <span class="hero-orbit o2" aria-hidden="true"><i></i></span>
-        <div class="hero-3d" id="hero3d">
-          <span class="hero-layer back" aria-hidden="true"></span>
-          <span class="hero-layer ring" aria-hidden="true"></span>
-          <figure class="hero-figure">
-            <div class="frame">
-              <img id="heroImg" src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
-              <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
-            </div>
-          </figure>
-          <div class="hero-tower" aria-hidden="true">
-          <svg viewBox="0 0 220 300" role="img" aria-label="Animated wireframe of a seismic tower model">
-            <g class="tower-sway" fill="none" stroke="#1a254e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M95 30 L70 260 M125 30 L150 260" stroke-width="3.5"/>
-              <path d="M95 30 H125 M91 68 H129 M87 106 H133 M83 144 H137 M79 182 H141 M75 220 H145 M70 260 H150"/>
-              <path d="M95 30 L129 68 M125 30 L91 68 M91 68 L133 106 M129 68 L87 106 M87 106 L137 144 M133 106 L83 144 M83 144 L141 182 M137 144 L79 182 M79 182 L145 220 M141 182 L75 220 M75 220 L150 260 M145 220 L70 260" stroke="#9f3223" stroke-width="2.2"/>
-              <path d="M110 30 V14" stroke="#9f3223" stroke-width="3.5"/>
-              <circle cx="110" cy="11" r="4.5" fill="#9f3223" stroke="none"/>
-            </g>
-            <path class="tower-wave" d="M8 278 L34 278 L46 262 L60 292 L74 266 L88 278 L132 278 L146 262 L160 292 L174 266 L188 278 L212 278" fill="none" stroke="#9f3223" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-            <p>Seismic design <b>·</b> balsa model</p>
-          </div>
-          <span class="hero-chip c1"><span class="dot" aria-hidden="true"></span>SDC 2027 · Seattle</span>
-          <span class="hero-chip c2"><span class="dot" aria-hidden="true"></span>Est. 2023 · HTI, Egypt</span>
-        </div>
-      </div>
+      <figure class="hero-photo">
+        <img src="assets/photos/hero.jpg" alt="Three EERI HTI team members with the HTI flag at SDC 2025, UC Berkeley" fetchpriority="high" decoding="async">
+        <figcaption>Our team at SDC 2025, UC Berkeley.</figcaption>
+      </figure>
     </div>
   </div>
 
