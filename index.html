@@ -899,6 +899,31 @@ header .btn-solid:hover{background:var(--navy);border-color:var(--navy)}
 .team-president strong{font-size:15px}
 .team-president span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
 
+
+/* ============================================================
+   seismic background v8 — very light seismic-wave pattern over
+   the whole site: identity colours, low opacity, slow drift,
+   section washes made translucent so it shows through gently.
+   ============================================================ */
+body{background:#fdfcfa}
+body:before{content:"";position:fixed;inset:-180px 0;z-index:-1;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180' viewBox='0 0 360 180'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 42 Q45 16 90 42 T180 42 T270 42 T360 42' stroke='%231a254e' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M0 58 Q45 34 90 58 T180 58 T270 58 T360 58' stroke='%231a254e' stroke-opacity='.032' stroke-width='1.3'/%3E%3Cpath d='M0 102 Q45 74 90 102 T180 102 T270 102 T360 102' stroke='%239f3223' stroke-opacity='.045' stroke-width='1.6'/%3E%3Cpath d='M0 118 Q45 94 90 118 T180 118 T270 118 T360 118' stroke='%239f3223' stroke-opacity='.028' stroke-width='1.3'/%3E%3Cpath d='M0 158 Q45 136 90 158 T180 158 T270 158 T360 158' stroke='%231a254e' stroke-opacity='.04' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:360px 180px;
+ animation:seismicDrift 90s linear infinite}
+@keyframes seismicDrift{from{background-position:0 0}to{background-position:360px 180px}}
+section.alt{background:rgba(242,243,248,.74)}
+#timeline{background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(242,243,248,.84))}
+.now-section{background:linear-gradient(180deg,rgba(253,252,250,.55),rgba(250,241,238,.78))}
+footer{background:rgba(242,243,248,.82)}
+.hero{background:
+ radial-gradient(820px 460px at 94% -10%,rgba(159,50,35,.10),transparent 62%),
+ radial-gradient(760px 560px at -8% 24%,rgba(26,37,78,.10),transparent 62%),
+ linear-gradient(rgba(26,37,78,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(26,37,78,.045) 1px,transparent 1px),
+ linear-gradient(180deg,rgba(255,253,249,.86),rgba(255,255,255,.80));
+ background-size:auto,auto,44px 44px,44px 44px,auto}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
 </style>
 </head>
 <body>
