@@ -274,6 +274,31 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 .contact-card p{color:var(--muted);max-width:56ch;position:relative;z-index:1}
 .contact-links{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
 @media(max-width:560px){.contact-card{padding:28px 24px}.project .ph{height:300px}}
+
+/* hierarchy + compact alumni + timeline links */
+.timeline a.card{display:block;text-decoration:none;color:inherit}
+.timeline .view{display:inline-block;margin-top:14px;font-weight:800;color:var(--red)}
+.timeline a.card:hover .view{color:var(--navy)}
+.tier-president{display:flex;justify-content:center;margin-top:44px}
+.team-president{margin:0;grid-template-columns:1fr}
+.team-president li{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--red);border-radius:24px;padding:34px 52px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.team-president li:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
+.team-president img{width:168px;height:168px;box-shadow:0 0 0 3px var(--red),0 24px 50px rgba(159,50,35,.30)}
+.team-president strong{font-size:24px}
+.team-president span{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.tier-label{text-align:center;margin:52px 0 4px;font-size:13px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tier-label:before,.tier-label:after{content:"";display:inline-block;width:44px;height:2px;background:var(--line);vertical-align:middle;margin:0 14px}
+.team-leaders{grid-template-columns:repeat(2,1fr)}
+.team-leaders img{width:118px;height:118px}
+.team-members img{width:88px;height:88px}
+@media(min-width:700px){.team-leaders{grid-template-columns:repeat(5,1fr)}.team-members{grid-template-columns:repeat(5,1fr)}}
+.alumni{margin-top:56px;background:var(--wash);border:1px solid var(--line);border-radius:22px;padding:28px 30px 24px}
+.alumni h3{font-size:18px;margin-bottom:6px}
+.alumni .alumni-note{color:var(--muted);font-size:14px;margin-bottom:20px}
+.alumni-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 22px}
+.alumni-grid li{width:86px}
+.alumni-grid img{width:58px;height:58px;margin-bottom:7px}
+.alumni-grid strong{font-size:11.5px;color:var(--muted);font-weight:650}
 </style>
 </head>
 <body>
@@ -291,7 +316,6 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
       <a href="#about">Who we are</a>
       <a href="#now">SDC 2027</a>
       <a href="#timeline">Timeline</a>
-      <a href="#projects">Projects</a>
       <a href="#team">Team</a>
       <a href="#partners">Partners</a>
       <a href="#join">Join / Sponsor</a>
@@ -314,7 +338,7 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
         10th of Ramadan City. We design, build and test scale structures
         for earthquake-engineering competitions.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#projects">Projects &amp; results</a>
+        <a class="btn btn-solid" href="#timeline">Projects &amp; results</a>
         <a class="btn btn-ghost" href="#now">Now: SDC 2027</a>
       </div>
       <ul class="stats">
@@ -393,197 +417,36 @@ footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48p
 
   <section id="timeline">
     <div class="wrap">
-      <p class="kicker">Our journey</p>
-      <h2>Timeline</h2>
+      <p class="kicker">Our journey · 2023 — 2027</p>
+      <h2>Timeline — projects and results</h2>
+      <p class="section-intro">Every project since 2023. Open any competition for its full story and results.</p>
       <ol class="timeline">
-        <li class="reveal"><div class="card"><span class="yr">2023</span><h3>CornerStone begins</h3><p>Spaghetti Bridge — 1st place, 150% efficiency at HTI.</p><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge" loading="eager"></div></li>
-        <li class="reveal"><div class="card"><span class="yr">2024</span><h3>EERI HTI Student Chapter</h3><p>Official chapter from October 2024. Pearl Tower 2nd nationwide; Best Bridge Model 1st at 268.05%.</p><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower" loading="eager"></div></li>
-        <li class="reveal"><div class="card"><span class="yr">2025</span><h3>SDC 2025 — UC Berkeley</h3><p>Tori Tower: 12th of 54 in predictions, representing HTI and Egypt.</p><img src="assets/photos/berkeley2.jpg" alt="Team at SDC 2025 Berkeley" loading="eager"></div></li>
-        <li class="reveal"><div class="card"><span class="yr">2026</span><h3>Golden Line &amp; ANCHORA</h3><p>1st Resilience at Elevate &amp; Shake; ANCHORA 23rd of 47 in Architecture at SDC 2026, Portland.</p><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower" loading="eager"></div></li>
-        <li class="reveal"><div class="card"><span class="yr">2027</span><h3>SDC 2027 — Seattle</h3><p>Now designing the Izmir tower for the competition in late March 2027.</p></div></li>
+        <li class="reveal"><a class="card" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="yr">2023</span><h3>Spaghetti Bridge</h3><p>1st place · 150% efficiency at HTI.</p><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="yr">2024</span><h3>Pearl Tower</h3><p>2nd nationwide at Elevate & Shake, BUE. 19 floors, 160 cm.</p><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="yr">2024</span><h3>Best Bridge Model</h3><p>1st place · 268.05% efficiency at ERU.</p><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="yr">2024</span><h3>Eng. Leaders Competition</h3><p>6th of 41 at YLF · 23.88% concrete saved.</p><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/tori-tower-2025.html" aria-label="Tori Tower — SDC 2025 — view project"><span class="yr">2025</span><h3>Tori Tower — SDC 2025</h3><p>12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower — SDC 2025 model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="yr">2025</span><h3>Best Bridge Model</h3><p>3rd place at ERU.</p><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="yr">2026</span><h3>Golden Line Tower</h3><p>1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate & Shake, BUE.</p><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><a class="card" href="projects/anchora-tower-2026.html" aria-label="ANCHORA Tower — SDC 2026 — view project"><span class="yr">2026</span><h3>ANCHORA Tower — SDC 2026</h3><p>23rd of 47 in Architecture at Portland.</p><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower — SDC 2026 model" loading="eager"><span class="view">View project →</span></a></li>
+        <li class="reveal"><div class="card now-card-mini"><span class="yr">2027</span><h3>SDC 2027 — Seattle</h3><p>Now designing the Izmir tower for the competition in late March 2027.</p><a class="view" href="#now">See the countdown →</a></div></li>
       </ol>
     </div>
   </section>
 
-  <section id="projects" class="alt">
-    <div class="wrap">
-      <p class="kicker">2023 — 2026</p>
-      <h2>Projects and results</h2>
-      <p class="section-intro">Eight projects, as documented in the
-        Team Portfolio SDC 27.</p>
-      <div class="projects">
-        <article class="project reveal">
-          <a class="ph" href="projects/spaghetti-bridge-2023.html" aria-label="View project"><img src="assets/photos/portfolio-spaghetti.jpg" alt="Spaghetti Bridge model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2023 · HTI</p>
-            <h3>Spaghetti Bridge</h3>
-            <p class="result">1st · 150% efficiency</p>
-            <p>58.3 kg carried at 0.390 kg self-weight.</p>
-            <a class="view" href="projects/spaghetti-bridge-2023.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/pearl-tower-2024.html" aria-label="View project"><img src="assets/photos/portfolio-pearl.jpg" alt="Pearl Tower model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2024 · Elevate & Shake, BUE</p>
-            <h3>Pearl Tower</h3>
-            <p class="result">2nd nationwide</p>
-            <p>19 floors, 160 cm balsa tower.</p>
-            <a class="view" href="projects/pearl-tower-2024.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/best-bridge-model-2024.html" aria-label="View project"><img src="assets/photos/portfolio-bbm2024.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2024 · ERU</p>
-            <h3>Best Bridge Model</h3>
-            <p class="result">1st · 268.05% efficiency</p>
-            <p>186.03 kg carried by a 694 g bridge.</p>
-            <a class="view" href="projects/best-bridge-model-2024.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/eng-leaders-2024.html" aria-label="View project"><img src="assets/photos/portfolio-ylf.jpg" alt="Eng. Leaders Competition model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2024 · YLF</p>
-            <h3>Eng. Leaders Competition</h3>
-            <p class="result">6th of 41</p>
-            <p>Sustainable redesign; 23.88% concrete saved.</p>
-            <a class="view" href="projects/eng-leaders-2024.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/tori-tower-2025.html" aria-label="View project"><img src="assets/photos/portfolio-tori.jpg" alt="Tori Tower model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2025 · SDC 2025, UC Berkeley</p>
-            <h3>Tori Tower</h3>
-            <p class="result">12th of 54 · predictions</p>
-            <p>19-story Kobe tower; 0% deformation in testing.</p>
-            <a class="view" href="projects/tori-tower-2025.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/best-bridge-model-2025.html" aria-label="View project"><img src="assets/photos/portfolio-bbm2025.jpg" alt="Best Bridge Model model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2025 · ERU</p>
-            <h3>Best Bridge Model</h3>
-            <p class="result">3rd place</p>
-            <p>Wooden deck bridge loaded to failure.</p>
-            <a class="view" href="projects/best-bridge-model-2025.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/golden-line-tower-2026.html" aria-label="View project"><img src="assets/photos/portfolio-golden-line.jpg" alt="Golden Line Tower model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2026 · Elevate & Shake, BUE</p>
-            <h3>Golden Line Tower</h3>
-            <p class="result">1st Resilience · 2nd Efficiency · 2nd Seismic</p>
-            <p>19-floor balsa tower, T = 0.35 s.</p>
-            <a class="view" href="projects/golden-line-tower-2026.html">View project →</a>
-          </div>
-        </article>
-        <article class="project reveal">
-          <a class="ph" href="projects/anchora-tower-2026.html" aria-label="View project"><img src="assets/photos/portfolio-anchora.jpg" alt="ANCHORA Tower model" loading="eager" decoding="async"></a>
-          <div class="project-body">
-            <p class="meta">2026 · SDC 2026, Portland</p>
-            <h3>ANCHORA Tower</h3>
-            <p class="result">23rd of 47 · Architecture</p>
-            <p>Mega-braced tower, T₁ = 0.34 s.</p>
-            <a class="view" href="projects/anchora-tower-2026.html">View project →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section id="team">
     <div class="wrap">
       <p class="kicker">Season 2026/27</p>
       <h2>Team</h2>
-      <ul class="team">
-        <li>
-          <img src="assets/team/Abdulrahman%20Hussam_President.jpg" alt="Abdulrahman Hussam" loading="eager" decoding="async">
-          <strong>Abdulrahman Hussam</strong>
-          <span>President</span>
-        </li>
-        <li>
-          <img src="assets/team/Ahmed%20Tarek_Structural%20Team%20Captain.jpg" alt="Ahmed Tarek" loading="eager" decoding="async">
-          <strong>Ahmed Tarek</strong>
-          <span>Structural Captain</span>
-        </li>
-        <li>
-          <img src="assets/team/Mahmoud.jpeg" alt="Mahmoud Tarek" loading="eager" decoding="async">
-          <strong>Mahmoud Tarek</strong>
-          <span>Architecture Captain</span>
-        </li>
-        <li>
-          <img src="assets/team/Ahmed%20Nabil%20Ibrahim_Public%20Relations%20Lead.jpg" alt="Ahmed Nabil Ibrahim" loading="eager" decoding="async">
-          <strong>Ahmed Nabil Ibrahim</strong>
-          <span>Public Relations Lead</span>
-        </li>
-        <li>
-          <img src="assets/team/Ibrahim.jpeg" alt="Ibrahim Hatem" loading="eager" decoding="async">
-          <strong>Ibrahim Hatem</strong>
-          <span>Logistics Lead</span>
-        </li>
-        <li>
-          <img src="assets/team/Menna.jpeg" alt="Menna Elshazly" loading="eager" decoding="async">
-          <strong>Menna Elshazly</strong>
-          <span>Creative & Visual Lead</span>
-        </li>
-        <li>
-          <img src="assets/team/Sara.jpg" alt="Sara Ahmed Ghanem" loading="eager" decoding="async">
-          <strong>Sara Ahmed Ghanem</strong>
-          <span>Architecture</span>
-        </li>
-        <li>
-          <img src="assets/team/Zyad.jpg" alt="Zyad Abo Youssef" loading="eager" decoding="async">
-          <strong>Zyad Abo Youssef</strong>
-          <span>Fabrication</span>
-        </li>
-        <li>
-          <img src="assets/team/Hassan.jpg" alt="Hassan Awd Allah" loading="eager" decoding="async">
-          <strong>Hassan Awd Allah</strong>
-          <span>Fabrication</span>
-        </li>
-        <li>
-          <img src="assets/team/shaher%20ramadan.jpg" alt="Shaher Ramadan" loading="eager" decoding="async">
-          <strong>Shaher Ramadan</strong>
-          <span>Structural</span>
-        </li>
-        <li>
-          <img src="assets/team/El-Sayed.jpg" alt="El-Sayed Taher" loading="eager" decoding="async">
-          <strong>El-Sayed Taher</strong>
-          <span>Architecture</span>
-        </li>
-        <li>
-          <img src="assets/team/Eylaf.jpg" alt="Eylaf Gad" loading="eager" decoding="async">
-          <strong>Eylaf Gad</strong>
-          <span>Creative & Visual</span>
-        </li>
-        <li>
-          <img src="assets/team/Malk.jpg" alt="Malk Mahmoud" loading="eager" decoding="async">
-          <strong>Malk Mahmoud</strong>
-          <span>Creative & Visual</span>
-        </li>
-        <li>
-          <img src="assets/team/Mareez.jpg" alt="Mareez Melad" loading="eager" decoding="async">
-          <strong>Mareez Melad</strong>
-          <span>Architecture</span>
-        </li>
-        <li>
-          <img src="assets/team/Mostafa.jpg" alt="Mostafa Amin" loading="eager" decoding="async">
-          <strong>Mostafa Amin</strong>
-          <span>Fabrication</span>
-        </li>
-        <li>
-          <img src="assets/team/Omnia.jpg" alt="Omnia Ahmed" loading="eager" decoding="async">
-          <strong>Omnia Ahmed</strong>
-          <span>Architecture</span>
-        </li>
-      </ul>
+      <div class="tier tier-president"><ul class="team team-president"><li class="president"><img src="assets/team/Abdulrahman%20Hussam_President.jpg" alt="Abdulrahman Hussam" loading="eager" decoding="async"><strong>Abdulrahman Hussam</strong><span>President</span></li></ul></div>
+      <p class="tier-label">Captains &amp; Leads</p>
+      <ul class="team team-leaders"><li class=""><img src="assets/team/Ahmed%20Tarek_Structural%20Team%20Captain.jpg" alt="Ahmed Tarek" loading="eager" decoding="async"><strong>Ahmed Tarek</strong><span>Structural Captain</span></li><li class=""><img src="assets/team/Mahmoud.jpeg" alt="Mahmoud Tarek" loading="eager" decoding="async"><strong>Mahmoud Tarek</strong><span>Architecture Captain</span></li><li class=""><img src="assets/team/Ahmed%20Nabil%20Ibrahim_Public%20Relations%20Lead.jpg" alt="Ahmed Nabil Ibrahim" loading="eager" decoding="async"><strong>Ahmed Nabil Ibrahim</strong><span>Public Relations Lead</span></li><li class=""><img src="assets/team/Ibrahim.jpeg" alt="Ibrahim Hatem" loading="eager" decoding="async"><strong>Ibrahim Hatem</strong><span>Logistics Lead</span></li><li class=""><img src="assets/team/Menna.jpeg" alt="Menna Elshazly" loading="eager" decoding="async"><strong>Menna Elshazly</strong><span>Creative & Visual Lead</span></li></ul>
+      <p class="tier-label">Members</p>
+      <ul class="team team-members"><li class=""><img src="assets/team/Sara.jpg" alt="Sara Ahmed Ghanem" loading="eager" decoding="async"><strong>Sara Ahmed Ghanem</strong><span>Architecture</span></li><li class=""><img src="assets/team/Zyad.jpg" alt="Zyad Abo Youssef" loading="eager" decoding="async"><strong>Zyad Abo Youssef</strong><span>Fabrication</span></li><li class=""><img src="assets/team/Hassan.jpg" alt="Hassan Awd Allah" loading="eager" decoding="async"><strong>Hassan Awd Allah</strong><span>Fabrication</span></li><li class=""><img src="assets/team/shaher%20ramadan.jpg" alt="Shaher Ramadan" loading="eager" decoding="async"><strong>Shaher Ramadan</strong><span>Structural</span></li><li class=""><img src="assets/team/El-Sayed.jpg" alt="El-Sayed Taher" loading="eager" decoding="async"><strong>El-Sayed Taher</strong><span>Architecture</span></li><li class=""><img src="assets/team/Eylaf.jpg" alt="Eylaf Gad" loading="eager" decoding="async"><strong>Eylaf Gad</strong><span>Creative & Visual</span></li><li class=""><img src="assets/team/Malk.jpg" alt="Malk Mahmoud" loading="eager" decoding="async"><strong>Malk Mahmoud</strong><span>Creative & Visual</span></li><li class=""><img src="assets/team/Mareez.jpg" alt="Mareez Melad" loading="eager" decoding="async"><strong>Mareez Melad</strong><span>Architecture</span></li><li class=""><img src="assets/team/Mostafa.jpg" alt="Mostafa Amin" loading="eager" decoding="async"><strong>Mostafa Amin</strong><span>Fabrication</span></li><li class=""><img src="assets/team/Omnia.jpg" alt="Omnia Ahmed" loading="eager" decoding="async"><strong>Omnia Ahmed</strong><span>Architecture</span></li></ul>
       <div class="alumni">
         <h3>Alumni</h3>
+        <p class="alumni-note">Former members who built the chapter with us.</p>
         <ul class="alumni-grid">
           <li><img src="assets/alumni/moazz.jpg" alt="Moazz Al-Maasry" loading="eager" decoding="async"><strong>Moazz Al-Maasry</strong></li>
           <li><img src="assets/alumni/mostafa.jpg" alt="Mostafa Abdellatief" loading="eager" decoding="async"><strong>Mostafa Abdellatief</strong></li>
