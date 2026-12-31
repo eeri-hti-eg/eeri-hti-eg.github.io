@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Members Area — EERI HTI Student Chapter</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a254e;--red:#9f3223;--ink:#23263a;--muted:#5d6178;--line:#e3e4ee;
+--display:"Archivo","Inter","Segoe UI",sans-serif;--font:"Inter","Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='260' viewBox='0 0 720 260'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 130 H180 l8-4 8 10 10-34 10 52 10-64 10 76 10-46 8 18 8-8 H720' stroke='%231a254e' stroke-opacity='.10' stroke-width='2'/%3E%3Cpath d='M0 170 H240 l8-3 8 8 10-26 10 40 10-50 10 58 10-34 8 12 8-6 H720' stroke='%239f3223' stroke-opacity='.10' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+background-size:720px 260px}
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.92)}
+.bar{width:min(1160px,100% - 40px);margin-inline:auto;display:flex;align-items:center;gap:11px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;color:var(--navy)}
+.brand img{width:40px;height:40px;object-fit:contain}
+main{flex:1;width:min(1160px,100% - 40px);margin-inline:auto;padding:56px 0}
+.kicker{font-family:var(--display);font-size:12.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h1{font-family:var(--display);font-size:clamp(30px,4.6vw,42px);font-weight:850;color:var(--navy);margin:0;line-height:1.1}
+.card{margin-top:20px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:26px;padding:36px;box-shadow:0 18px 44px rgba(26,37,78,.10);color:var(--muted)}
+.card p{margin:0;max-width:62ch}
+.back{display:inline-block;margin-top:22px;color:var(--navy);font-family:var(--display);font-weight:700;text-decoration:none}
+.back:hover{color:var(--red)}
+footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>EERI HTI Student Chapter</span></a>
+  </div>
+</header>
+<main>
+  <p class="kicker">Team Members</p>
+  <h1>Members Area</h1>
+  <p id="userLine" style="color:var(--muted);margin:12px 0 0"></p>
+  <div class="card">
+    <p>This is the team workspace. Team working files and internal resources will appear here.</p>
+  </div>
+  <button id="signOutBtn" style="margin-top:22px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px;cursor:pointer">Sign out</button>
+  <a class="back" href="index.html">&larr; Back to homepage</a>
+</main>
+<footer>© 2026 EERI HTI Student Chapter</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+if ((hashParams.get('type') === 'invite' || hashParams.get('type') === 'recovery') && hashParams.get('access_token')) {
+  window.location.href = 'login.html' + window.location.hash;
+}
+const supabaseClient = window.supabase.createClient('https://feqicijxpumdpsmbqdxa.supabase.co', 'sb_publishable_OzJgNFlHv_morTOxGu2oBA_dBKq33ib');
+(async function () {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) { window.location.href = 'login.html'; return; }
+  const { data: profile } = await supabaseClient.from('profiles').select('full_name, username').eq('id', session.user.id).maybeSingle();
+  document.getElementById('userLine').textContent = 'Signed in as ' + (profile && profile.full_name ? profile.full_name : session.user.email);
+})();
+document.getElementById('signOutBtn').addEventListener('click', async function () {
+  await supabaseClient.auth.signOut();
+  window.location.href = 'login.html';
+});
+</script>
+</body>
+</html>
