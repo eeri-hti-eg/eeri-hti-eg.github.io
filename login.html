@@ -64,6 +64,10 @@ footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
       <a href="#" id="forgotLink" style="color:var(--navy);font-weight:600;text-decoration:none;text-align:center">Forgot password?</a>
     </form>
     <form id="setPasswordForm" novalidate hidden>
+      <label for="chooseUsername">Choose your username
+        <input id="chooseUsername" name="chooseUsername" type="text" autocomplete="username" required>
+        <span id="usernameHint" style="font-family:var(--font);font-weight:400;letter-spacing:0;color:var(--muted);font-size:13px">Lowercase letters, numbers, dots and underscores. 3–30 characters.</span>
+      </label>
       <label for="newPassword">New password
         <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required>
       </label>
@@ -130,8 +134,26 @@ if (isInviteOrRecovery) {
     ? 'Welcome to the EERI HTI team area. Choose a password for your account.'
     : 'Choose a new password for your EERI HTI team account.';
 }
+const chooseUsernameEl = document.getElementById('chooseUsername');
+const usernameHintEl = document.getElementById('usernameHint');
+const usernamePattern = /^[a-z0-9._]{3,30}$/;
+let usernameCheckTimer = null;
+chooseUsernameEl.addEventListener('input', function () {
+  const u = chooseUsernameEl.value.trim().toLowerCase();
+  clearTimeout(usernameCheckTimer);
+  if (!u) { usernameHintEl.textContent = 'Lowercase letters, numbers, dots and underscores. 3–30 characters.'; return; }
+  if (!usernamePattern.test(u)) { usernameHintEl.textContent = 'Use lowercase letters, numbers, dots and underscores only (3–30 characters).'; return; }
+  usernameHintEl.textContent = 'Checking availability…';
+  usernameCheckTimer = setTimeout(async function () {
+    const { data, error } = await supabaseClient.rpc('username_available', { u });
+    if (chooseUsernameEl.value.trim().toLowerCase() !== u) return;
+    usernameHintEl.textContent = error ? 'Could not check availability.' : (data ? 'Username is available.' : 'Username is taken, choose another.');
+  }, 400);
+});
 document.getElementById('setPasswordForm').addEventListener('submit', async function (e) {
   e.preventDefault();
+  const chosenUsername = chooseUsernameEl.value.trim().toLowerCase();
+  if (!usernamePattern.test(chosenUsername)) { showStatus('Choose a username with lowercase letters, numbers, dots and underscores (3–30 characters).'); return; }
   const pw = document.getElementById('newPassword').value;
   const pw2 = document.getElementById('confirmPassword').value;
   const btn = document.getElementById('setPasswordBtn');
@@ -155,9 +177,15 @@ document.getElementById('setPasswordForm').addEventListener('submit', async func
   if (error) {
     btn.disabled = false; btn.textContent = 'Set password';
     showStatus('Could not set the password. The link may have expired.');
-  } else {
-    window.location.href = 'members.html';
+    return;
   }
+  const claim = await supabaseClient.rpc('claim_username', { u: chosenUsername });
+  if (claim.error || claim.data === false) {
+    btn.disabled = false; btn.textContent = 'Set password';
+    showStatus('Username is taken, choose another.');
+    return;
+  }
+  window.location.href = 'members.html';
 });
 </script>
 </body>
