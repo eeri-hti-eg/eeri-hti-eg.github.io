@@ -192,7 +192,7 @@ document.getElementById('setPasswordForm').addEventListener('submit', async func
   const { error } = await supabaseClient.auth.updateUser({ password: pw });
   if (error) {
     btn.disabled = false; btn.textContent = 'Set password';
-    showStatus('Could not set the password. The link may have expired.');
+    showStatus(error.message || 'Could not set the password. The link may have expired.');
     return;
   }
   const claim = await supabaseClient.rpc('claim_username', { u: chosenUsername });
