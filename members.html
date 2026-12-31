@@ -60,7 +60,7 @@ const supabaseClient = window.supabase.createClient('https://feqicijxpumdpsmbqdx
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) { window.location.href = 'login.html'; return; }
   const { data: profile } = await supabaseClient.from('profiles').select('full_name, username').eq('id', session.user.id).maybeSingle();
-  document.getElementById('userLine').textContent = 'Signed in as ' + (profile && profile.full_name ? profile.full_name : session.user.email) + (profile && profile.username ? ' (@' + profile.username + ')' : '');
+  document.getElementById('userLine').textContent = 'Signed in as ' + (profile && profile.full_name ? profile.full_name : session.user.email);
 })();
 document.getElementById('signOutBtn').addEventListener('click', async function () {
   await supabaseClient.auth.signOut();
