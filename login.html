@@ -52,28 +52,28 @@ footer{padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
   <div class="card">
     <p class="kicker">Team Members</p>
     <h1 id="pageTitle">Team Login</h1>
-    <p class="intro" id="pageIntro">Sign in with your chapter email and password.</p>
+    <p class="intro" id="pageIntro">Sign in with your username and password.</p>
     <form id="loginForm" novalidate>
-      <label for="email">Email
-        <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="username">Username
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="e.g. abdulrahman" required>
       </label>
       <label for="password">Password
         <input id="password" name="password" type="password" autocomplete="current-password" required>
       </label>
       <button type="submit" id="loginBtn">Log in</button>
-      <a href="#" id="forgotLink" style="color:var(--navy);font-weight:600;text-decoration:none;text-align:center">Forgot password? / نسيت الباسورد؟</a>
+      <a href="#" id="forgotLink" style="color:var(--navy);font-weight:600;text-decoration:none;text-align:center">Forgot password?</a>
     </form>
     <form id="setPasswordForm" novalidate hidden>
-      <label for="newPassword">New password / الباسورد الجديد
+      <label for="newPassword">New password
         <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required>
       </label>
-      <label for="confirmPassword">Confirm password / أكد الباسورد
+      <label for="confirmPassword">Confirm password
         <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
       </label>
-      <button type="submit" id="setPasswordBtn">Set password / اعمل الباسورد</button>
+      <button type="submit" id="setPasswordBtn">Set password</button>
     </form>
     <p class="status" id="loginStatus" role="status"></p>
-    <p class="note">Each team member has their own account. Use your academic email (@hti.edu.eg).</p>
+    <p class="note">Each team member has their own account and username.</p>
     <a class="back" href="index.html">&larr; Back to homepage</a>
   </div>
 </main>
@@ -86,44 +86,58 @@ const isInviteOrRecovery = (linkType === 'invite' || linkType === 'recovery') &&
 const supabaseClient = window.supabase.createClient('https://feqicijxpumdpsmbqdxa.supabase.co', 'sb_publishable_OzJgNFlHv_morTOxGu2oBA_dBKq33ib');
 const statusEl = document.getElementById('loginStatus');
 function showStatus(msg){ statusEl.textContent = msg; statusEl.classList.add('show'); }
+async function emailForUsername(username){
+  const { data, error } = await supabaseClient.rpc('email_for_username', { u: username });
+  if (error || !data) return null;
+  return data;
+}
 document.getElementById('loginForm').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const email = document.getElementById('email').value.trim();
+  const username = document.getElementById('username').value.trim().toLowerCase();
   const password = document.getElementById('password').value;
   const btn = document.getElementById('loginBtn');
-  btn.disabled = true; btn.textContent = 'Signing in…';
+  if (!username) { showStatus('Enter your username first.'); return; }
+  btn.disabled = true; btn.textContent = 'Signing in\u2026';
+  const email = await emailForUsername(username);
+  if (!email) {
+    btn.disabled = false; btn.textContent = 'Log in';
+    showStatus('Username not found.');
+    return;
+  }
   const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
   if (error) {
     btn.disabled = false; btn.textContent = 'Log in';
-    showStatus('Login failed. Check your email and password. / تسجيل الدخول فشل، اتأكد من الإيميل والباسورد.');
+    showStatus('Login failed. Check your username and password.');
   } else {
     window.location.href = 'members.html';
   }
 });
 document.getElementById('forgotLink').addEventListener('click', async function (e) {
   e.preventDefault();
-  const email = document.getElementById('email').value.trim();
-  if (!email) { showStatus('Enter your email first. / اكتب إيميلك الأول.'); return; }
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname.replace('login.html','login.html') });
-  showStatus(error ? 'Could not send reset email. / ما قدرناش نبعت إيميل إعادة التعيين.' : 'Reset email sent. Check your inbox. / اتبعت إيميل إعادة تعيين الباسورد، شوف الإنبوكس.');
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  if (!username) { showStatus('Enter your username first.'); return; }
+  const email = await emailForUsername(username);
+  if (!email) { showStatus('Username not found.'); return; }
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+  showStatus(error ? 'Could not send reset email.' : 'Reset email sent. Check your inbox.');
 });
 
 document.getElementById('loginForm').hidden = isInviteOrRecovery;
 document.getElementById('setPasswordForm').hidden = !isInviteOrRecovery;
 if (isInviteOrRecovery) {
-  document.getElementById('pageTitle').textContent = 'Set your password / اعمل الباسورد';
+  document.getElementById('pageTitle').textContent = 'Set your password';
   document.getElementById('pageIntro').textContent = linkType === 'invite'
-    ? 'Welcome to the EERI HTI team area. Choose a password for your account. / أهلاً بيك في منطقة فريق EERI HTI، اختار باسورد لحسابك.'
-    : 'Choose a new password for your EERI HTI team account. / اختار باسورد جديد لحسابك في فريق EERI HTI.';
+    ? 'Welcome to the EERI HTI team area. Choose a password for your account.'
+    : 'Choose a new password for your EERI HTI team account.';
 }
 document.getElementById('setPasswordForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   const pw = document.getElementById('newPassword').value;
   const pw2 = document.getElementById('confirmPassword').value;
   const btn = document.getElementById('setPasswordBtn');
-  if (pw.length < 8) { showStatus('Password must be at least 8 characters. / الباسورد لازم يكون 8 حروف على الأقل.'); return; }
-  if (pw !== pw2) { showStatus('Passwords do not match. / الباسوردين مش زي بعض.'); return; }
-  btn.disabled = true; btn.textContent = 'Saving… / بيتحفظ…';
+  if (pw.length < 8) { showStatus('Password must be at least 8 characters.'); return; }
+  if (pw !== pw2) { showStatus('Passwords do not match.'); return; }
+  btn.disabled = true; btn.textContent = 'Saving\u2026';
   let { data: { session } } = await supabaseClient.auth.getSession();
   if (!session && hashParams.get('access_token')) {
     const res = await supabaseClient.auth.setSession({
@@ -132,15 +146,15 @@ document.getElementById('setPasswordForm').addEventListener('submit', async func
     });
     session = res.data.session;
     if (res.error || !session) {
-      btn.disabled = false; btn.textContent = 'Set password / اعمل الباسورد';
-      showStatus('This link has expired. Ask for a new invite. / اللينك ده انتهى، اطلب دعوة جديدة.');
+      btn.disabled = false; btn.textContent = 'Set password';
+      showStatus('This link has expired. Ask for a new invite.');
       return;
     }
   }
   const { error } = await supabaseClient.auth.updateUser({ password: pw });
   if (error) {
-    btn.disabled = false; btn.textContent = 'Set password / اعمل الباسورد';
-    showStatus('Could not set the password. The link may have expired. / ما قدرناش نعمل الباسورد، ممكن اللينك يكون انتهى.');
+    btn.disabled = false; btn.textContent = 'Set password';
+    showStatus('Could not set the password. The link may have expired.');
   } else {
     window.location.href = 'members.html';
   }
