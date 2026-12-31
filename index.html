@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-(function(){var h=location.hash||"";if((h.indexOf("type=invite")>-1||h.indexOf("type=recovery")>-1)&&h.indexOf("access_token")>-1){location.replace("login.html"+h);}})();
+(function(){var h=location.hash||"";if(((h.indexOf("type=invite")>-1||h.indexOf("type=recovery")>-1)&&h.indexOf("access_token")>-1)||h.indexOf("error=")>-1){location.replace("login.html"+h);}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

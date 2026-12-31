@@ -134,6 +134,22 @@ if (isInviteOrRecovery) {
     ? 'Welcome to the EERI HTI team area. Choose a password for your account.'
     : 'Choose a new password for your EERI HTI team account.';
 }
+if (hashParams.get('error')) {
+  showStatus('This link has already been used or has expired. Sign in below, or ask for a new invite.');
+}
+if (!isInviteOrRecovery) {
+  (async function () {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) return;
+    const { data: profile } = await supabaseClient.from('profiles').select('username').eq('id', session.user.id).maybeSingle();
+    if (profile && !profile.username) {
+      document.getElementById('loginForm').hidden = true;
+      document.getElementById('setPasswordForm').hidden = false;
+      document.getElementById('pageTitle').textContent = 'Finish your account';
+      document.getElementById('pageIntro').textContent = 'Choose your username and confirm your password to finish setting up your account.';
+    }
+  })();
+}
 const chooseUsernameEl = document.getElementById('chooseUsername');
 const usernameHintEl = document.getElementById('usernameHint');
 const usernamePattern = /^[a-z0-9._]{3,30}$/;
