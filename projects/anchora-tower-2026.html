@@ -496,6 +496,13 @@ footer:before{content:""!important;position:absolute!important;left:0!important;
 .stage .body{margin-top:12px}
 .video-embed{position:relative;aspect-ratio:16/9;margin-top:24px;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(26,37,78,.18);background:var(--navy)}
 .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.video-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:var(--navy)}
+.video-facade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.video-facade:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,51,.08),rgba(18,26,51,.42))}
+.video-play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.38);display:grid;place-items:center;transition:transform .25s ease,background .25s ease}
+.video-facade:hover .video-play{transform:translate(-50%,-50%) scale(1.07);background:var(--navy)}
+.video-play svg{width:28px;height:28px;margin-left:4px}
 .video-caption{margin-top:11px;color:var(--muted);font-size:14px;text-align:center}
 
 /* editorial stage layout — photos are not fixed cards */
@@ -655,7 +662,18 @@ footer:before{content:""!important;position:absolute!important;left:0!important;
 <figure class="fig"><img class="zoom" src="../assets/photos/sdc-2026/anchora-shake-table.jpg" alt="ANCHORA Tower model mounted on the shake table" loading="lazy" decoding="async"><figcaption>The ANCHORA model mounted on the shake table, SDC 2026.</figcaption></figure>
 </div>
 <!-- Official EERI stream, team segment starts 6:51:51 (24711s). Add &end=<seconds> once the segment end is confirmed so playback stops after the team. -->
-<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/lMojn1KEqNA?start=24711&rel=0" title="ANCHORA Tower shake-table testing, SDC 2026" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="video-embed" id="shakeVideo"><button class="video-facade" type="button" aria-label="Play ANCHORA Tower shake-table testing video"><img src="../assets/photos/sdc-2026/anchora-shake-table.jpg" alt="ANCHORA Tower model mounted on the shake table" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span></button></div>
+<script>
+document.querySelector('#shakeVideo .video-facade').addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/lMojn1KEqNA?start=24711&rel=0&autoplay=1';
+  f.title='ANCHORA Tower shake-table testing, SDC 2026';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  document.getElementById('shakeVideo').replaceChildren(f);
+});
+</script>
 <p class="video-caption">ANCHORA Tower on the shake table, SDC 2026.</p>
 </div>
 
