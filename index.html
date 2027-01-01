@@ -1826,6 +1826,16 @@ header nav a.team-login,header .btn-small{height:38px;font-weight:600}
  header nav.open{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
  header nav.open a{white-space:nowrap}
 }
+
+/* v46 — mobile: centre a lone last item in the 2-column team grids
+   (Leaders has 5, so Menna Elshazly sat alone in the left column).
+   Members (12) is even; Alumni flex-centres and Advisors stacks in
+   one column, so neither has a lone-item issue. Desktop unchanged. */
+@media(max-width:699px){
+ .team-leaders li:last-child:nth-child(odd),
+ .team-members li:last-child:nth-child(odd){
+  grid-column:1/-1;justify-self:center;width:calc((100% - 18px)/2)}
+}
 </style>
 </head>
 <body>
@@ -2101,8 +2111,9 @@ header nav a.team-login,header .btn-small{height:38px;font-weight:600}
         </div>
         <div class="join-card light">
           <h3>Join the chapter</h3>
-          <p>Open to HTI Civil Engineering and Architecture students.
-            No previous experience required.</p>
+          <p>Membership is open to Civil Engineering and Architecture
+            students at HTI who want to design, build and test
+            earthquake-resistant structures as part of a competitive team.</p>
           <a class="btn btn-solid"
              href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Apply to Join</a>
           <div class="join-qr">
@@ -2113,7 +2124,7 @@ header nav a.team-login,header .btn-small{height:38px;font-weight:600}
                    alt="QR code for the EERI HTI chapter application form">
             </a>
             <strong>Scan to apply</strong>
-            <span>Point your phone camera at the code to open the application form.</span>
+            <span>Scan the code to open the application form.</span>
           </div>
         </div>
       </div>
