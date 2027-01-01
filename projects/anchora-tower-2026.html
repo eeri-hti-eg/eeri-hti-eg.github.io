@@ -700,15 +700,15 @@ section{padding:30px 0}
 <!-- Official EERI stream, team segment starts 6:51:51 (24711s). Segment ends 6:59:58 (25198s); end=25197 stops before the results slide / next team. -->
 <div class="video-embed" id="shakeVideo"><button class="video-facade" type="button" aria-label="Play Anchora Tower shake-table testing video"><img src="../assets/photos/sdc-2026/anchora-shake-table.jpg" alt="Anchora Tower model mounted on the shake table" loading="lazy" decoding="async"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span></button></div>
 <script>
-document.querySelector('#shakeVideo .video-facade').addEventListener('click',function(){
-  var f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/lMojn1KEqNA?start=24711&end=25197&rel=0&autoplay=1';
-  f.title='Anchora Tower shake-table testing, SDC 2026';
-  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin';
-  document.getElementById('shakeVideo').replaceChildren(f);
-});
+(function(){var START=24711,box=document.getElementById('shakeVideo');
+box.querySelector('.video-facade').addEventListener('click',function(){
+ var f=document.createElement('iframe');f.id='shakePlayer';
+ f.src='https://www.youtube-nocookie.com/embed/lMojn1KEqNA?start='+START+'&end=25197&rel=0&autoplay=1&enablejsapi=1';
+ f.title='Anchora Tower shake-table testing, SDC 2026';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ box.replaceChildren(f);
+ var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+ window.onYouTubeIframeAPIReady=function(){new YT.Player('shakePlayer',{events:{onStateChange:function(e){if(e.data===YT.PlayerState.ENDED){e.target.seekTo(START,true);e.target.pauseVideo();}}}});};
+});})();
 </script>
 <p class="video-caption">Anchora Tower on the shake table, SDC 2026 — official EERI stream, team segment.</p>
 </div>
