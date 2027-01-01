@@ -579,6 +579,14 @@ section{padding:30px 0}
 .rank-grid{margin-top:18px}
 .gallery{margin-top:18px}
 .proj-nav{margin-top:26px}
+
+/* balanced text/image rows, larger body text */
+.pair .body{font-size:18.5px;line-height:1.65}
+.pair h4{font-size:21.5px}
+@media(min-width:860px){.pair{grid-template-columns:1.08fr .92fr}}
+.pair .fig{justify-self:center;width:fit-content;max-width:100%}
+.pair .fig img{width:auto;max-width:100%;max-height:430px}
+@media(max-width:859px){.pair .fig img{max-height:380px}}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -658,7 +666,7 @@ section{padding:30px 0}
 </div>
 <div class="stage">
 <h3><span class="stage-no">02</span>Ground Motion Selection</h3>
-<div class="pair"><div><h4>Hazard, quantified</h4><p class="body">Portland sits under a dual hazard: crustal earthquakes nearby and long-duration Cascadia megathrust events offshore. The team worked from USGS hazard data, converted to the ASCE 7 maximum-direction basis, arriving at PGAM = 0.547g for the site.</p><p class="body">The hazard contribution graph shows which earthquakes actually control the design — their magnitudes and distances — so the ground motions chosen later would represent the real threat, not a generic one. Design decisions downstream all trace back to this picture.</p></div><figure class="fig"><img class="zoom" src="../assets/photos/sdc-2026/anchora-hazard-graph.png" alt="USGS hazard contribution graph" loading="lazy" decoding="async"><figcaption>USGS hazard contribution graph — the earthquakes that control the design.</figcaption></figure></div>
+<div class="pair rev"><div><h4>Hazard, quantified</h4><p class="body">Portland sits under a dual hazard: crustal earthquakes nearby and long-duration Cascadia megathrust events offshore. The team worked from USGS hazard data, converted to the ASCE 7 maximum-direction basis, arriving at PGAM = 0.547g for the site.</p><p class="body">The hazard contribution graph shows which earthquakes actually control the design — their magnitudes and distances — so the ground motions chosen later would represent the real threat, not a generic one. Design decisions downstream all trace back to this picture.</p></div><figure class="fig"><img class="zoom" src="../assets/photos/sdc-2026/anchora-hazard-graph.png" alt="USGS hazard contribution graph" loading="lazy" decoding="async"><figcaption>USGS hazard contribution graph — the earthquakes that control the design.</figcaption></figure></div>
 <div class="pair"><div><h4>Damage, planned</h4><p class="body">The optimised fundamental period of the tower is T1 = 0.34 s, tuned against the site spectrum so the building neither attracts more force than it must nor drifts more than it can afford. Period, stiffness and mass were adjusted together, not one at a time.</p><p class="body">Damage was planned, not feared. Secondary braces are targeted to yield before the primary columns, so under the strongest shaking the tower spends its energy in replaceable elements and protects the gravity system. That hierarchy — braces first, columns last — is the core of the seismic strategy.</p></div><figure class="fig"><img class="zoom" src="../assets/photos/sdc-2026/portfolio/anchora-target-spectrum.jpg" alt="Target MCER spectrum compared with mean spectrum" loading="lazy" decoding="async"><figcaption>Target MCER spectrum against the mean spectrum of the selected records.</figcaption></figure></div>
 </div>
 <div class="stage">
@@ -667,7 +675,7 @@ section{padding:30px 0}
 </div>
 <div class="stage">
 <h3><span class="stage-no">04</span>Structural Analysis and Design</h3>
-<div class="pair rev"><div><h4>The model before the balsa</h4><p class="body">The structural system was shaped by Portland&rsquo;s seismic hazard before it was shaped by form. Site, spectrum and ground motions came first; the lateral system was then modelled, analysed and tuned in software long before any balsa was cut. The analytical model is the tower the team intended to build, member by member.</p><p class="body">The result is a braced tower with a clear load path — and a second one ready if individual braces yield. Six-storey mega-bracing dissipates seismic energy over the height, ground-floor X-bracing prevents a soft storey and limits drift, and dual load paths redistribute forces when damage begins.</p></div><figure class="fig narrow"><img class="zoom" src="../assets/photos/sdc-2026/anchora-etabs-model.png" alt="Anchora Tower structural analysis model" loading="lazy" decoding="async"><figcaption>Structural model — the braced system analysed before fabrication.</figcaption></figure></div>
+<div class="pair"><div><h4>The model before the balsa</h4><p class="body">The structural system was shaped by Portland&rsquo;s seismic hazard before it was shaped by form. Site, spectrum and ground motions came first; the lateral system was then modelled, analysed and tuned in software long before any balsa was cut. The analytical model is the tower the team intended to build, member by member.</p><p class="body">The result is a braced tower with a clear load path — and a second one ready if individual braces yield. Six-storey mega-bracing dissipates seismic energy over the height, ground-floor X-bracing prevents a soft storey and limits drift, and dual load paths redistribute forces when damage begins.</p></div><figure class="fig narrow"><img class="zoom" src="../assets/photos/sdc-2026/anchora-etabs-model.png" alt="Anchora Tower structural analysis model" loading="lazy" decoding="async"><figcaption>Structural model — the braced system analysed before fabrication.</figcaption></figure></div>
 </div>
 <div class="stage">
 <h3><span class="stage-no">05</span>Fabrication</h3>
