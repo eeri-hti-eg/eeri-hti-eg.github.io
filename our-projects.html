@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Projects — EERI HTI Student Chapter</title>
+<meta name="description" content="EERI HTI Student Chapter projects and competition results since 2023, through SDC 2027 in Seattle.">
+<link rel="canonical" href="https://eeri-hti.me/our-projects.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--navy:#1a254e;--red:#9f3223;--ink:#23263a;--muted:#5d6178;--paper:#fdfcfa;--wash:#f2f3f8;--line:#e3e4ee;--wrap:1160px;--shadow:0 18px 44px rgba(26,37,78,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{line-height:1.1;margin:0}p{margin:0}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--navy);color:#fff;padding:10px 16px}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}::selection{background:var(--red);color:#fff}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;color:var(--navy);margin-inline-end:auto}
+.brand img{width:40px;height:40px;object-fit:contain}.brand span{white-space:nowrap}
+nav{display:none;gap:24px}nav a{text-decoration:none;font-size:15px;color:var(--muted);padding-block:6px;position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);transition:width .25s}
+nav a:hover,nav a[aria-current]{color:var(--navy)}nav a:hover:after,nav a[aria-current]:after{width:100%}
+.menu-btn{border:1px solid var(--line);background:#fff;color:var(--navy);width:42px;height:42px;border-radius:11px;font-size:19px;cursor:pointer}
+nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;inset-inline:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 18px;box-shadow:var(--shadow)}
+nav.open a{padding:9px 2px;font-size:16px;color:var(--ink)}
+@media(min-width:1024px){nav{display:flex}.menu-btn{display:none}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;font-size:15.5px;border:1.5px solid var(--navy);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}.btn-solid{background:var(--red);border-color:var(--red);color:#fff}.btn-solid:hover{background:var(--navy);border-color:var(--navy)}
+.btn-ghost{color:var(--navy);background:#fff}.btn-ghost:hover{background:var(--navy);color:#fff}.btn-small{padding:9px 18px}
+.page-head{padding:56px 0 8px;background:radial-gradient(760px 380px at 92% -10%,rgba(159,50,35,.09),transparent 62%),radial-gradient(720px 460px at -6% 20%,rgba(26,37,78,.08),transparent 62%),var(--paper)}
+.back{display:inline-block;font-weight:750;color:var(--red);text-decoration:none;margin-bottom:22px}.back:hover{color:var(--navy)}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:30px;height:3px;background:var(--red);border-radius:3px}
+h1{font-family:Archivo,"Segoe UI",sans-serif;font-size:clamp(36px,5.4vw,56px);font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.intro{color:var(--muted);max-width:62ch;margin-top:14px;font-size:18px}
+.timeline{position:relative;list-style:none;margin:52px 0 76px;padding:0}
+.timeline:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--red),var(--navy))}
+.timeline li{position:relative;padding:0 0 38px 66px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:8px;top:26px;width:25px;height:25px;border-radius:50%;background:var(--red);border:5px solid #fff;box-shadow:0 0 0 2px var(--red),0 8px 20px rgba(159,50,35,.3);z-index:1}
+.timeline li.next:before{background:var(--navy);box-shadow:0 0 0 2px var(--navy),0 8px 20px rgba(26,37,78,.3)}
+.card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 36px rgba(26,37,78,.09);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card figure{margin:0;background:linear-gradient(160deg,#f6f0ec,#eceef6);padding:14px}
+.card img{width:100%;height:300px;object-fit:contain}
+.card-body{padding:22px 24px 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.year{font-family:Archivo,sans-serif;font-weight:900;font-size:20px;color:var(--red);letter-spacing:.04em}
+.place{font-size:13px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-size:25px;color:var(--navy);margin:6px 0 7px}
+.result{color:var(--muted)}
+.view{display:inline-block;margin-top:14px;font-weight:800;color:var(--red)}.card:hover .view{color:var(--navy)}
+.card.next-card{background:linear-gradient(145deg,var(--navy),#232f63);border-color:var(--navy)}
+.card.next-card h2{color:#fff}.card.next-card .result{color:#c9cee4}.card.next-card .place{color:#aab1d2}.card.next-card .view{color:#fff}
+@media(min-width:900px){
+ .timeline:before{left:50%;transform:translateX(-50%)}
+ .timeline li{width:50%;padding:0 58px 52px 0}
+ .timeline li:nth-child(even){margin-left:50%;padding:0 0 52px 58px}
+ .timeline li:before{left:auto;right:-13px;top:34px}
+ .timeline li:nth-child(even):before{left:-13px;right:auto}
+ .card img{height:320px}
+}
+footer{background:var(--wash);border-top:3px solid var(--red);padding:40px 0 48px}
+.foot{display:grid;gap:10px;justify-items:center;text-align:center}
+.foot strong{color:var(--navy);font-size:18px}.foot p{color:var(--muted);font-size:14.5px}
+.foot nav{display:flex;gap:12px;margin-top:8px}
+.foot nav a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--navy);transition:background .2s,color .2s,transform .2s}
+.foot nav a:after{display:none}
+.foot nav a:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.foot svg{width:20px;height:20px;fill:currentColor}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
+
+/* ============================================================
+   v19 — unified identity system (Abdulrahman: the site had no
+   identity). One system on every page: navy #1a254e / red
+   #9f3223, Archivo headings + Inter body, seismic-wave motif
+   in kickers, heading rules, header strip and footer, one
+   button/card/link language, one spacing rhythm.
+   ============================================================ */
+:root{
+ --navy:#1a254e; --navy-deep:#121a33; --red:#9f3223; --red-bright:#c65a4a;
+ --ink:#23263a; --muted:#5d6178; --paper:#fdfcfa; --wash:#f2f3f8;
+ --line:#e3e4ee; --radius:20px; --wrap:1160px;
+ --font:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+ --display:"Archivo","Inter","Segoe UI",sans-serif;
+ --shadow:0 18px 44px rgba(26,37,78,.13);
+ --shadow-lg:0 30px 70px rgba(26,37,78,.20);
+}
+body{font-family:var(--font);background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.btn,.kicker,.eyebrow,.tier-label,.advisors-heading,
+.countdown strong,.tl-teaser-years,.year,.facts strong,.proj-result,
+.foot strong,.team strong,.advisors strong{font-family:var(--display)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* faint seismic-wave ground on every page (same as home) */
+body:before{content:"";position:fixed;inset:-180px 0;z-index:-1;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180' viewBox='0 0 360 180'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 42 Q45 16 90 42 T180 42 T270 42 T360 42' stroke='%231a254e' stroke-opacity='.055' stroke-width='1.6'/%3E%3Cpath d='M0 58 Q45 34 90 58 T180 58 T270 58 T360 58' stroke='%231a254e' stroke-opacity='.032' stroke-width='1.3'/%3E%3Cpath d='M0 102 Q45 74 90 102 T180 102 T270 102 T360 102' stroke='%239f3223' stroke-opacity='.045' stroke-width='1.6'/%3E%3Cpath d='M0 118 Q45 94 90 118 T180 118 T270 118 T360 118' stroke='%239f3223' stroke-opacity='.028' stroke-width='1.3'/%3E%3Cpath d='M0 158 Q45 136 90 158 T180 158 T270 158 T360 158' stroke='%231a254e' stroke-opacity='.04' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:360px 180px;animation:seismicDrift 90s linear infinite}
+@keyframes seismicDrift{from{background-position:0 0}to{background-position:360px 180px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
+/* header: white bar, identity strip on top, one nav language */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(26,37,78,.04)}
+header:before{content:"";display:block;height:3px;
+ background:linear-gradient(90deg,var(--red) 0 38%,var(--navy) 38% 100%)}
+.bar{display:flex;align-items:center;gap:14px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;
+ font-weight:800;font-size:16px;color:var(--navy);margin-inline-end:auto;letter-spacing:-.01em}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand span{white-space:nowrap}
+.brand span:after{content:".";color:var(--red)}
+header nav{display:none;gap:24px}
+header nav a{text-decoration:none;font-family:var(--display);font-size:14.5px;
+ font-weight:600;color:#454a63;padding-block:6px;position:relative;transition:color .2s}
+header nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+ background:var(--red);transition:width .25s ease}
+header nav a:hover,header nav a[aria-current]{color:var(--navy)}
+header nav a:hover:after,header nav a[aria-current]:after{width:100%}
+.menu-btn{border:1px solid var(--line);background:#fff;color:var(--navy);
+ width:42px;height:42px;border-radius:11px;font-size:19px;cursor:pointer}
+header nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;
+ inset-inline:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+ padding:12px 20px 18px;box-shadow:var(--shadow)}
+header nav.open a{padding:9px 2px;font-size:16px;color:var(--ink)}
+@media(min-width:1024px){header nav{display:flex}.menu-btn{display:none}}
+@media(max-width:560px){.brand span{font-size:14px}.brand img{width:34px;height:34px}}
+@media(max-width:380px){.brand span{display:none}}
+
+/* buttons: one language — red primary, navy ghost, pill */
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15.5px;
+ padding:13px 24px;border-radius:999px;border:1.5px solid var(--navy);
+ transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--red);border-color:var(--red);color:#fff;
+ box-shadow:0 12px 28px rgba(159,50,35,.26)}
+.btn-solid:hover{background:var(--navy);border-color:var(--navy);color:#fff;
+ box-shadow:0 14px 30px rgba(26,37,78,.30)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:#c9ccdd}
+.btn-ghost:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-small{padding:9px 18px;font-size:14.5px}
+header .btn-solid{box-shadow:none}
+.hero .btn-solid{background:var(--red);border-color:var(--red);color:#fff}
+.hero .btn-solid:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.72);color:#fff}
+.hero .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.now-card .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.now-card .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.join-card:not(.light) .btn{background:var(--red);border-color:var(--red);color:#fff}
+.join-card:not(.light) .btn:hover{background:#fff;border-color:#fff;color:var(--navy)}
+
+/* section headings: wave kicker + Archivo title + red full stop */
+section{padding:88px 0;scroll-margin-top:84px;position:relative}
+section.alt{background:rgba(242,243,248,.74)}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--red);margin:0 0 12px;display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";flex:none;width:54px;height:14px;border-radius:0;background:transparent;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 10 H30 l4-2 4 5 5-11 5 16 5-20 5 22 5-14 4 6 4-3 H120' fill='none' stroke='%239f3223' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:54px 14px;background-repeat:no-repeat;background-position:center}
+h2{font-size:clamp(32px,4.6vw,44px);font-weight:850;color:var(--navy);letter-spacing:-.02em;line-height:1.08}
+section h2:after,.page-head h1:after,.proj-hero h2:after{content:".";color:var(--red)}
+.section-intro{color:var(--muted);max-width:62ch;margin-top:14px;font-size:17.5px}
+@media(max-width:700px){section{padding:56px 0}}
+
+/* cards: one radius, one border, one hover */
+.advisors li,.partners li,.tl-teaser,.project-card,.facts li,.alumni,.join-card,.now-card{
+ border-radius:var(--radius)}
+.advisors li,.partners li,.tl-teaser,.project-card,.facts li{
+ background:#fff;border:1px solid var(--line);
+ box-shadow:0 14px 36px rgba(26,37,78,.09);
+ transition:transform .3s,box-shadow .3s}
+.advisors li:hover,.partners li:hover,.timeline .card:hover,.facts li:hover{
+ transform:translateY(-5px);box-shadow:var(--shadow)}
+.partners li:hover{box-shadow:var(--shadow-lg),0 0 0 2px var(--red)}
+.tier-label{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.alumni h3,.join-card h3{font-family:var(--display)}
+
+/* inner page heads echo the hero: navy panel, white title, wave */
+.page-head,.proj-hero{
+ background:
+  radial-gradient(720px 420px at -8% -20%,rgba(159,50,35,.32),transparent 62%),
+  linear-gradient(135deg,var(--navy) 0%,var(--navy) 74%,#222d59 100%);
+ color:#eef0fa;position:relative;overflow:hidden}
+.page-head{padding:60px 0 64px}
+.proj-hero{padding:56px 0 72px}
+.page-head .kicker,.proj-hero .kicker{color:#c65a4a}
+.page-head .kicker:before,.proj-hero .kicker:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 10 H30 l4-2 4 5 5-11 5 16 5-20 5 22 5-14 4 6 4-3 H120' fill='none' stroke='%23c65a4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.page-head h1{font-family:var(--display);font-size:clamp(36px,5.4vw,56px);
+ font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.05}
+.page-head .intro{color:#c9cee4}
+.proj-hero h2{color:#fff}
+.proj-hero .back,.page-head .back{color:#c65a4a;font-family:var(--display);font-weight:700}
+.proj-hero .back:hover,.page-head .back:hover{color:#fff}
+.proj-result{color:var(--red-bright)}
+.proj-desc{color:#c9cee4}
+.facts strong{color:var(--navy)}
+
+/* footer: navy, wave trace, one social language */
+footer{background:var(--navy-deep);border-top:0;padding:52px 0 44px;color:#c9cee4;
+ position:relative;overflow:hidden}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:26px;opacity:.5;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 10 H30 l4-2 4 5 5-11 5 16 5-20 5 22 5-14 4 6 4-3 H120' fill='none' stroke='%23c65a4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:240px 26px;background-repeat:repeat-x;background-position:center}
+.foot{display:grid;gap:10px;justify-items:center;text-align:center;position:relative}
+.foot strong{color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.foot strong:after{content:".";color:var(--red-bright)}
+.foot p{color:#aab1d2;font-size:14.5px;margin:0}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 2px;justify-content:center}
+.foot nav a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+ background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;
+ text-decoration:none;font-family:var(--display);font-size:14px;font-weight:600;
+ transition:background .25s,border-color .25s,transform .25s}
+.foot nav a:after{display:none}
+.foot nav a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
+.foot nav a svg{width:20px;height:20px;fill:currentColor}
+/* project-page footers carry text links: same circles become pills */
+.foot nav a:not(:has(svg)){width:auto;height:auto;padding:9px 18px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){
+ .btn,.advisors li,.partners li,.timeline .card,.facts li,.foot nav a{transition:none}
+ .btn:hover,.advisors li:hover,.partners li:hover,.timeline .card:hover,
+ .facts li:hover,.foot nav a:hover{transform:none}}
+
+
+/* v21 — calm ground, simple footer divider, no person-card arrows */
+body{background:linear-gradient(180deg,#f7f5f1 0%,#f3f5f9 48%,#f7f3ef 100%)!important}
+body:before{content:none!important;display:none!important;background:none!important;animation:none!important}
+section.alt{background:rgba(235,238,246,.68)!important}
+
+footer:before{content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:4px!important;opacity:1!important;background:linear-gradient(90deg,var(--red) 0 34%,var(--navy) 34% 100%)!important;background-size:auto!important;background-repeat:no-repeat!important}
+.ext-arrow{display:none!important}
+
+/* v26 — Our Projects gallery: editorial project grid, model-only imagery */
+.projects-shell{padding:64px 0 84px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0}
+.project-card{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 40px rgba(26,37,78,.09);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.project-card:hover{transform:translateY(-7px);border-color:rgba(159,50,35,.38);box-shadow:0 28px 62px rgba(26,37,78,.17)}
+.project-media{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:0;padding:20px;background:radial-gradient(420px 260px at 85% 0%,rgba(159,50,35,.12),transparent 65%),linear-gradient(155deg,#f8f3ee 0%,#eef1f8 100%);overflow:hidden}
+.project-media:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--red) 0 34%,var(--navy) 34% 100%)}
+.project-media img{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 16px 22px rgba(26,37,78,.16));transition:transform .35s ease}
+.project-card:hover .project-media img{transform:translateY(-4px)}
+.project-year{position:absolute;z-index:2;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:rgba(26,37,78,.94);color:#fff;font-family:var(--display);font-size:13px;font-weight:850;letter-spacing:.08em}
+.project-body{display:flex;flex:1;flex-direction:column;padding:24px 24px 26px}
+.project-place{margin:0 0 7px;color:var(--red);font-family:var(--display);font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.project-body h2{font-size:25px;line-height:1.12;color:var(--navy);letter-spacing:-.018em}
+.project-body h2:after{content:none}
+.project-result{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.55}
+.project-link{margin-top:auto;padding-top:20px;color:var(--red);font-family:var(--display);font-size:14.5px;font-weight:850}
+.project-card:hover .project-link{color:var(--navy)}
+.projects-grid li.upcoming{grid-column:1/-1}
+.upcoming-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);min-height:270px;background:radial-gradient(620px 340px at 100% 0%,rgba(159,50,35,.42),transparent 62%),linear-gradient(135deg,var(--navy),#222d59);border-color:var(--navy);color:#fff}
+.upcoming-copy{padding:38px 42px;display:flex;flex-direction:column;justify-content:center}
+.upcoming-copy .project-place{color:#c65a4a}
+.upcoming-copy h2{color:#fff;font-size:clamp(32px,4vw,48px)}
+.upcoming-copy .project-result{color:#d6daee;max-width:58ch;font-size:17.5px}
+.upcoming-copy .project-link{color:#fff}
+.upcoming-mark{display:grid;place-items:center;padding:34px;border-left:1px solid rgba(255,255,255,.16);text-align:center}
+.upcoming-mark strong{display:block;font-family:var(--display);font-size:clamp(58px,8vw,96px);line-height:.9;letter-spacing:-.05em}
+.upcoming-mark span{display:block;margin-top:12px;color:#c65a4a;font-family:var(--display);font-size:13px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+.projects-note{max-width:720px;margin:34px auto 0;text-align:center;color:var(--muted)}
+@media(max-width:980px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.projects-shell{padding:44px 0 64px}.projects-grid{grid-template-columns:1fr;gap:20px}.upcoming-card{grid-template-columns:1fr}.upcoming-copy{padding:30px 26px}.upcoming-mark{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:24px}.project-media{aspect-ratio:16/11}}
+@media(prefers-reduced-motion:reduce){.project-card,.project-media img{transition:none}.project-card:hover,.project-card:hover .project-media img{transform:none}}
+
+.project-media.navy-cover{background:radial-gradient(420px 260px at 85% 0%,rgba(159,50,35,.38),transparent 65%),linear-gradient(150deg,#1a254e 0%,#1a254e 72%,#232f63 100%)}
+.project-media.navy-cover img{filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>EERI HTI Student Chapter</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">&#9776;</button>
+    <nav id="siteNav" aria-label="Main">
+      <a href="index.html#about">Who we are</a>
+      <a href="index.html#now">SDC 2027</a>
+      <a href="our-projects.html" aria-current="page">Our Projects</a>
+      <a href="index.html#advisors">Advisors</a>
+      <a href="index.html#team">Team</a>
+      <a href="index.html#partners">Partners</a>
+      <a href="index.html#join">Join / Sponsor</a>
+    </nav>
+    <a class="btn btn-solid btn-small" href="https://forms.cloud.microsoft/r/mbHaMQLAjh">Join Us</a>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head"><div class="wrap">
+    <a class="back" href="index.html">&#8592; Back to home</a>
+    <p class="kicker">Projects · 2023 — 2027</p>
+    <h1>Our Projects</h1>
+    <p class="intro">Towers, bridges and competition models designed, analysed and built by the chapter since 2023.</p>
+  </div></div>
+  <div class="wrap projects-shell">
+    <ol class="projects-grid">
+      <li class="upcoming"><a class="project-card upcoming-card" href="projects/sdc-2027.html">
+        <div class="upcoming-copy"><p class="project-place">Next · Izmir tower · Seattle</p>
+        <h2>SDC 2027</h2><p class="project-result">Now designing and building the Izmir tower for the EERI Undergraduate Seismic Design Competition in late March 2027.</p>
+        <span class="project-link">View project and latest updates &#8594;</span></div>
+        <div class="upcoming-mark" aria-hidden="true"><div><strong>2027</strong><span>Seattle</span></div></div>
+      </a></li>
+      <li><a class="project-card" href="projects/anchora-tower-2026.html">
+        <figure class="project-media navy-cover"><span class="project-year">2026</span><img src="assets/photos/sdc-2026/anchora-cad-model-cutout.png" alt="ANCHORA Tower" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">Portland</p><h2>ANCHORA Tower — SDC 2026</h2>
+        <p class="project-result">23rd of 47 in Architecture at Portland.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/golden-line-tower-2026.html">
+        <figure class="project-media"><span class="project-year">2026</span><img src="assets/photos/projects-clean/golden-line-tower-2026.jpg" alt="Golden Line Tower model" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">Elevate &amp; Shake · BUE</p><h2>Golden Line Tower</h2>
+        <p class="project-result">1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate &amp; Shake, BUE.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/best-bridge-model-2025.html">
+        <figure class="project-media"><span class="project-year">2025</span><img src="assets/photos/projects-clean/best-bridge-model-2025.jpg" alt="Best Bridge Model bridge" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">ERU</p><h2>Best Bridge Model</h2>
+        <p class="project-result">3rd place at ERU.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/tori-tower-2025.html">
+        <figure class="project-media"><span class="project-year">2025</span><img src="assets/photos/projects-clean/tori-tower-2025.jpg" alt="Tori Tower model" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">UC Berkeley</p><h2>Tori Tower — SDC 2025</h2>
+        <p class="project-result">12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/eng-leaders-2024.html">
+        <figure class="project-media"><span class="project-year">2024</span><img src="assets/photos/projects-clean/eng-leaders-2024.jpg" alt="Eng. Leaders Competition model" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">YLF</p><h2>Eng. Leaders Competition</h2>
+        <p class="project-result">6th of 41 at YLF · 23.88% concrete saved.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/best-bridge-model-2024.html">
+        <figure class="project-media"><span class="project-year">2024</span><img src="assets/photos/projects-clean/best-bridge-model-2024.jpg" alt="Best Bridge Model bridge" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">ERU</p><h2>Best Bridge Model</h2>
+        <p class="project-result">1st place · 268.05% efficiency at ERU.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/pearl-tower-2024.html">
+        <figure class="project-media"><span class="project-year">2024</span><img src="assets/photos/projects-clean/pearl-tower-2024.jpg" alt="Pearl Tower model" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">Elevate &amp; Shake · BUE</p><h2>Pearl Tower</h2>
+        <p class="project-result">2nd nationwide at Elevate &amp; Shake, BUE. 19 floors, 160 cm.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+      <li><a class="project-card" href="projects/spaghetti-bridge-2023.html">
+        <figure class="project-media"><span class="project-year">2023</span><img src="assets/photos/projects-clean/spaghetti-bridge-2023.jpg" alt="Spaghetti Bridge model" loading="lazy" decoding="async"></figure>
+        <div class="project-body"><p class="project-place">HTI</p><h2>Spaghetti Bridge</h2>
+        <p class="project-result">1st place · 150% efficiency at HTI.</p><span class="project-link">View project &#8594;</span></div>
+      </a></li>
+    </ol>
+    <p class="projects-note">Open any project for its result and details.</p>
+    <p style="text-align:center;margin:34px 0 0"><a class="btn btn-ghost" href="index.html">&#8592; Back to home</a></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <strong>EERI HTI Student Chapter</strong>
+    <p>Higher Technological Institute (HTI) - 10th of Ramadan City, Egypt</p>
+    <nav aria-label="Contact and social links">
+      <a href="mailto:eeri@hti.edu.eg" aria-label="Email: eeri@hti.edu.eg" title="eeri@hti.edu.eg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.5L12 12l7.7-6.5H4.3zM20 7.4l-8 6.8-8-6.8V19h16V7.4z"/></svg></a>
+      <a href="https://linkedin.com/company/eeri-hti" target="_blank" rel="noopener" aria-label="EERI HTI on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+      <a href="https://facebook.com/eeri.hti" target="_blank" rel="noopener" aria-label="EERI HTI on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></a>
+      <a href="https://instagram.com/eeri.hti" target="_blank" rel="noopener" aria-label="EERI HTI on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://linktr.ee/eeri.hti" target="_blank" rel="noopener" aria-label="EERI HTI Linktree" title="Linktree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5 1.4 1.4 1.5-1.5a2 2 0 1 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0l-1.4 1.4zm2.8-2.8a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5-1.4-1.4-1.5 1.5a2 2 0 1 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0l1.4-1.4z"/></svg></a>
+    </nav>
+    <p>© 2026 EERI HTI Student Chapter</p>
+  </div>
+</footer>
+<script>
+(function(){var btn=document.getElementById('menuBtn'),nav=document.getElementById('siteNav');if(!btn||!nav)return;
+function setOpen(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.setAttribute('aria-label',o?'Close menu':'Open menu');}
+btn.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});})();
+</script>
+</body>
+</html>
