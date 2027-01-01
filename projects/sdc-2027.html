@@ -436,7 +436,7 @@ footer:before{content:""!important;position:absolute!important;left:0!important;
 .cover:before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='260' viewBox='0 0 720 260'%3E%3Cpath d='M0 210 L240 150 L330 196 L520 70 L720 120' fill='none' stroke='%23c65a4a' stroke-width='2.5'/%3E%3Cpath d='M0 130 H180 l8-4 8 10 10-34 10 52 10-64 10 76 10-46 8 18 8-8 H720' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");background-size:720px 260px;background-repeat:repeat}
 .cover .wrap{position:relative;z-index:1;padding:46px 0 56px}
 .cover-grid{display:grid;gap:38px;align-items:center}
-@media(min-width:900px){.cover-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+@media(min-width:900px){.cover-grid{grid-template-columns:minmax(0,760px);gap:56px}}
 .cover h1{font-family:var(--display);font-size:clamp(40px,6.4vw,64px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.04}
 .cover h1:after{content:".";color:#c65a4a}
 .cover .kicker{color:#e08a7a}
@@ -630,8 +630,6 @@ section{padding:30px 0}
 <a class="btn btn-ghost" href="#updates">Latest updates</a>
 </div>
 </div>
-<!-- COVER PHOTO PLACEHOLDER: replace with the Izmir Tower model/render photo when the team sends it. -->
-<figure class="cover-photo"><img src="../assets/photos/hero.jpg" alt="EERI HTI team with the Egyptian and HTI flags" loading="eager" decoding="async"><figcaption>The EERI HTI team representing Egypt and HTI.</figcaption></figure>
 </div>
 </div></div>
 
@@ -644,6 +642,7 @@ section{padding:30px 0}
 <li><time datetime="2026-12-29">29 Dec 2026</time><strong>Poster, Presentation and Architecture requirements v1 posted</strong><p>EERI SLC posted version 1 of the poster, presentation and architecture requirements.</p></li>
 <li><time datetime="2026-12-29">29 Dec 2026</time><strong>GM_1_SDC_2027_v2 released</strong><p>Version 2 of the first ground motion, with duplicate time values removed, is now the only GM1 version.</p></li>
 <li><time datetime="2026-12-28">28 Dec 2026</time><strong>Official clarifications updated</strong><p>Updated clarifications include Floor 15 framing (Q7.8) and the borehole log representing the whole site (Q8.4).</p></li>
+<li><time datetime="2026-12">December 2026</time><strong>Design proposal submitted</strong><p>The team submitted its design proposal for SDC 2027 in December 2026.</p></li>
 <li><time datetime="2026-12">Dec 2026</time><strong>Balsa material testing</strong><p>Balsa material testing was carried out at the National Research Centre.</p></li>
 </ul>
 </div></section>
@@ -670,6 +669,8 @@ section{padding:30px 0}
 <li><a class="file-card" href="../assets/files/sdc-2027/SDC2027-Izmir-Site-Information-and-Geotechnical-Data-v1.pdf" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">PDF</span></span><span class="file-body"><strong>Izmir Site Information and Geotechnical Data</strong><span class="file-desc">Official site information, borehole and Vs30 geotechnical data for Izmir.</span><span class="file-meta">PDF · 4.8 MB · Download ↓</span></span></a></li>
 <li><a class="file-card" href="../assets/files/sdc-2027/Izmir-Turkiye-DE-DD2-Response-Spectrum-GM1.csv" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">CSV</span></span><span class="file-body"><strong>Izmir DE (DD2) Response Spectrum — GM1</strong><span class="file-desc">Official design-earthquake target response spectrum data.</span><span class="file-meta">CSV · 16 KB · Download ↓</span></span></a></li>
 <li><a class="file-card" href="../assets/files/sdc-2027/Izmir-Turkiye-MCE-DD1-Response-Spectrum-GM2.csv" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">CSV</span></span><span class="file-body"><strong>Izmir MCE (DD1) Response Spectrum — GM2</strong><span class="file-desc">Official maximum-considered-earthquake target response spectrum data.</span><span class="file-meta">CSV · 16 KB · Download ↓</span></span></a></li>
+<li><a class="file-card" href="../assets/files/sdc-2027/GM_1_SDC_2027_v2.csv" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">CSV</span></span><span class="file-body"><strong>GM_1_SDC_2027_v2 — Ground Motion 1 (time history)</strong><span class="file-desc">Official GM1 acceleration time-history data, version 2.</span><span class="file-meta">CSV · 219 KB · Download ↓</span></span></a></li>
+<li><a class="file-card" href="../assets/files/sdc-2027/SDC2027-T-Shirt-Competition-Rules.pdf" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">PDF</span></span><span class="file-body"><strong>T-Shirt Design Competition Rules</strong><span class="file-desc">Official SDC 2027 t-shirt design competition rules and submission guidelines.</span><span class="file-meta">PDF · 568 KB · Download ↓</span></span></a></li>
 <li><a class="file-card" href="../assets/files/sdc-2027/SDC2027-Photo-Release.pdf" download><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">PDF</span></span><span class="file-body"><strong>Photo Release</strong><span class="file-desc">Official SDC 2027 photo and media release form.</span><span class="file-meta">PDF · 138 KB · Download ↓</span></span></a></li>
 <li><a class="file-card" href="https://slc.eeri.org/sdc-2027/" target="_blank" rel="noopener"><span class="file-icon"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M8 2h22l12 12v44H8z" fill="#fff" stroke="#1a254e" stroke-width="3"/><path d="M30 2v12h12" fill="#e8eaf4" stroke="#1a254e" stroke-width="3"/><path d="M15 34h18M15 41h18M15 48h11" stroke="#9f3223" stroke-width="3" stroke-linecap="round"/></svg><span class="file-ext">WEB</span></span><span class="file-body"><strong>Official SDC 2027 page ↗</strong><span class="file-desc">EERI Student Leadership Council competition page.</span><span class="file-meta">Official page · opens in a new tab</span></span></a></li>
 
@@ -681,17 +682,18 @@ section{padding:30px 0}
 <p class="kicker">03 · Our work</p>
 <h2>Project Stages</h2>
 <p class="body">The team is designing the tower in ETABS as a balsa miniature office building for Izmir, Türkiye. Material properties come from laboratory testing of the balsa, fabrication is prepared as AutoCAD/DXF sheets for CNC cutting, and the model's shake-table response will be compared with the ETABS analysis — acceleration and displacement — under the competition ground motions.</p>
-<div class="stage"><h3><span class="stage-no">01</span>Architectural</h3></div>
-<div class="stage"><h3><span class="stage-no">02</span>Ground Motion</h3></div>
-<div class="stage"><h3><span class="stage-no">03</span>Geotechnical</h3></div>
+<div class="stage"><h3><span class="stage-no">01</span>Architectural</h3><p class="body">The architectural concept and how the tower's form and spaces are organised will be described here.</p></div>
+<div class="stage"><h3><span class="stage-no">02</span>Ground Motion</h3><p class="body">How the competition ground motions were selected and prepared for analysis will be described here.</p></div>
+<div class="stage"><h3><span class="stage-no">03</span>Geotechnical</h3><p class="body">The Izmir site conditions and the foundation approach will be described here.</p></div>
 <div class="stage"><h3><span class="stage-no">04</span>Structural and Seismic Design</h3><p class="body">A continuous braced core with a perimeter braced frame, transfer floors, and horizontal bracing acting as diaphragms and collectors.</p><p class="body">Balsa properties measured in the laboratory to ASTM D143 and D905, so the ETABS model uses tested material values.</p></div>
 <div class="stage"><h3><span class="stage-no">05</span>Fabrication</h3><p class="body">Members laid out on balsa sheets in AutoCAD/DXF for CNC cutting, then assembled to the design geometry.</p></div>
-<div class="stage"><h3><span class="stage-no">06</span>Shake-Table Testing</h3></div>
+<div class="stage"><h3><span class="stage-no">06</span>Shake-Table Testing</h3><p class="body">The shake-table test in Seattle and how the model responded will be described here after the competition.</p></div>
 </div></section>
 
 <section class="comp-section"><div class="wrap">
 <p class="kicker">04 · Awards and photos</p>
 <h2>Results and Photos</h2>
+<p class="body">The team's results and photos from Seattle will be added here after the competition.</p>
 <nav class="proj-nav" aria-label="More projects"><a class="btn btn-ghost" href="../our-projects.html">← All projects</a></nav>
 </div></section>
 
