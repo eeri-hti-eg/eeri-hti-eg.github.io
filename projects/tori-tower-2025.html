@@ -600,6 +600,10 @@ section{padding:30px 0}
 @media(max-width:859px){.pair .fig img{max-height:380px}}
 .gallery .fig{padding:0;background:transparent;border:0}
 .gallery .fig img{border-radius:18px}
+/* gallery rebalanced after removing the portrait hug photo: 17 landscape photos, last row centred */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center}
+.gallery .fig{flex:0 0 calc((100% - 16px)/2)}
+@media(min-width:900px){.gallery .fig{flex-basis:calc((100% - 40px)/3)}}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -718,7 +722,6 @@ box.querySelector('.video-facade').addEventListener('click',function(){
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-364.jpg" alt="Team celebrating at SDC 2025" loading="lazy" decoding="async"></figure>
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-365.jpg" alt="Team applauding at SDC 2025" loading="lazy" decoding="async"></figure>
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-366.jpg" alt="Team group photo at SDC 2025" loading="lazy" decoding="async"></figure>
-<figure class="fig port"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-367.jpg" alt="Team member with his SDC 2025 badge" loading="lazy" decoding="async"></figure>
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-368.jpg" alt="Team at the 22nd Annual Undergraduate Seismic Design Competition" loading="lazy" decoding="async"></figure>
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-371.jpg" alt="EERI HTI team group photo at UC Berkeley" loading="lazy" decoding="async"></figure>
 <figure class="fig land"><img class="zoom" src="../assets/photos/tori-2025/tori-shake-013.jpg" alt="Tori Tower model on the shake table" loading="lazy" decoding="async"></figure>
