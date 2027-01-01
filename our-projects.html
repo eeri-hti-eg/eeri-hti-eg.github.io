@@ -439,6 +439,19 @@ html.fault-js .f-card{height:min(46vh,450px)}
  .f-single{height:min(64vh,560px)}
  .f-node,.f-year{display:none}
 }
+
+/* v36 — model fills card, transparent copy strip (Abdulrahman 2027-01-01) */
+.f-single{position:relative}
+.f-single figure{position:absolute;inset:0;flex:none}
+.f-single img{inset:6px 6px 0;width:calc(100% - 12px);height:calc(100% - 6px);object-position:center bottom}
+.f-single .f-mark{padding-bottom:110px}
+.f-card-copy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:64px 26px 22px;background:linear-gradient(180deg,rgba(18,26,51,0) 0%,rgba(18,26,51,.38) 42%,rgba(18,26,51,.72) 100%);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.f-card-copy .tile-place{color:#ff9a86}
+.f-card-copy h2{color:#fff}
+.f-card-copy .f-result{color:rgba(255,255,255,.92)}
+.f-card-copy .tile-link{color:#fff}
+.f-single .project-badge{z-index:4}
+@media(max-width:860px){.f-card-copy{padding:56px 20px 18px}}
 </style>
 </head>
 <body>
