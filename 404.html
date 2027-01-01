@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>EERI HTI Student Chapter — Coming Soon</title>
+<meta name="description" content="The EERI HTI Student Chapter website is under preparation.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--navy:#1a254e;--red:#9f3223;--grey:#6b7280;--bg:#f7f8fa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100svh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--navy);
+       font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;padding:24px;overflow:hidden}
+  .wave{position:fixed;inset:auto 0 8vh 0;width:100%;opacity:.14;pointer-events:none}
+  .wave path{fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;
+             stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  main{text-align:center;max-width:640px;position:relative;animation:rise .9s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{letter-spacing:.32em;font-size:.72rem;font-weight:600;color:var(--grey);text-transform:uppercase;margin-bottom:22px}
+  h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+  h1 .eeri{color:var(--red)} h1 .hti{color:var(--navy)} h1 .chapter{color:var(--grey);font-weight:600}
+  .rule{width:64px;height:3px;background:var(--red);border-radius:2px;margin:30px auto}
+  .soon{font-size:clamp(1.15rem,3.5vw,1.5rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+  p{margin-top:14px;color:var(--grey);font-size:1rem;line-height:1.6}
+  a.mail{display:inline-block;margin-top:26px;color:var(--navy);text-decoration:none;font-weight:600;
+         border:1px solid #d5d9e2;border-radius:999px;padding:10px 22px;background:#fff;transition:.25s}
+  a.mail:hover{border-color:var(--red);color:var(--red)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.wave path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,80 L180,80 L210,72 L240,88 L270,80 L330,80 L355,40 L380,118 L405,58 L430,96 L455,80 L560,80 L585,66 L610,94 L635,80 L760,80 L790,24 L820,134 L850,44 L880,108 L905,80 L1040,80 L1065,68 L1090,92 L1115,80 L1260,80 L1285,74 L1310,86 L1335,80 L1440,80"/>
+</svg>
+<main>
+  <div class="eyebrow">Official EERI Student Chapter</div>
+  <h1><span class="eeri">EERI</span> <span class="hti">HTI</span><br><span class="chapter">Student Chapter</span></h1>
+  <div class="rule"></div>
+  <div class="soon">Coming Soon</div>
+  <p>Our website is currently under preparation.<br>Higher Technological Institute · 10th of Ramadan City</p>
+  <a class="mail" href="mailto:eeri@hti.edu.eg">eeri@hti.edu.eg</a>
+</main>
+</body>
+</html>
