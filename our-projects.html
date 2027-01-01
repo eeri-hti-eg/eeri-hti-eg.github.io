@@ -437,6 +437,38 @@ html.fault-js .f-card{height:min(46vh,450px)}
  .f-node,.f-year{display:none}
 }
 </style>
+<style>
+/* v47 diagonal fault: ONE fault only — background motif off on this page */
+body:before,body:after{content:none!important;display:none!important}
+.diag{padding:0}
+.diag-head{display:flex;align-items:center;gap:16px;width:min(1160px,100% - 40px);margin:18px auto 0;font-family:var(--display);font-weight:800;color:var(--navy);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.diag-head #diagCount{margin-inline-start:auto;color:var(--red)}
+.diag-nav{display:flex;gap:8px}.diag-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:17px;cursor:pointer}
+.diag-nav button:hover{background:var(--navy);color:#fff}
+.diag-stage{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;width:min(1160px,100% - 40px);margin:24px auto}
+.diag-fault{display:none}
+.d-card{position:relative}
+.d-card a{position:relative;display:block;height:100%;overflow:hidden;border-radius:22px;text-decoration:none;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(26,37,78,.14)}
+.d-card figure{margin:0;height:250px;background:linear-gradient(150deg,#1a254e,#232f63);display:grid;place-items:center;padding:18px}
+.d-card figure img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.d-mark{text-align:center;color:#fff}.d-mark strong{display:block;font-family:var(--display);font-size:72px;line-height:.9}
+.d-mark span{color:#e08a7a;font-family:var(--display);font-weight:850;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.d-copy{padding:18px 22px 22px}.d-copy h2{font-size:24px;margin-top:5px}.d-copy h2:after{content:none}
+.d-result{color:var(--muted);margin-top:7px;font-size:15.5px;line-height:1.5}
+.d-node{display:none}
+.diag-progress{width:min(1160px,100% - 40px);height:4px;margin:6px auto 0;background:var(--line);border-radius:4px;overflow:hidden}
+.diag-progress i{display:block;height:100%;width:4%;background:var(--red);border-radius:4px}
+/* JS diagonal mode */
+html.diag-js .diag{height:520vh}
+html.diag-js .diag-sticky{position:sticky;top:69px;height:calc(100vh - 69px);height:calc(100svh - 69px);overflow:hidden;display:flex;flex-direction:column}
+html.diag-js .diag-stage{display:block;flex:1;width:100%;margin:0;overflow:hidden}
+html.diag-js .diag-fault{display:block;position:absolute;inset:0;width:100%;height:100%}
+html.diag-js .d-card{position:absolute;left:50%;top:50%;width:min(360px,74vw);will-change:transform,opacity}
+html.diag-js .d-card figure{height:min(34vh,300px)}
+html.diag-js .d-node{display:block;position:absolute;left:50%;bottom:-34px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--red)}
+html.diag-js .diag-progress{margin-bottom:18px}
+@media(max-width:700px){html.diag-js .d-card{width:min(300px,76vw)}html.diag-js .d-card figure{height:26vh}.d-copy{padding:14px 18px 18px}.d-result{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -463,60 +495,29 @@ html.fault-js .f-card{height:min(46vh,450px)}
     <h1>Our Projects</h1>
     <p class="intro">Towers, bridges and competition models designed, analysed and built by the chapter since 2023.</p>
   </div></div>
-  <section class="fault-section" id="faultSection" aria-label="Projects along the fault line">
-   <div class="fault-sticky">
-    <div class="fault-head">
-      <span class="fault-hint">Follow the fault &#8594;</span>
-      <span class="fault-count" id="faultCount">01 / 09</span>
-      <span class="fault-nav"><button type="button" id="faultPrev" aria-label="Previous project">&#8592;</button><button type="button" id="faultNext" aria-label="Next project">&#8594;</button></span>
-    </div>
-    <div class="fault-viewport" id="faultViewport">
-     <div class="fault-track" id="faultTrack">
-      <svg class="fault-line" viewBox="0 0 9000 240" preserveAspectRatio="none" aria-hidden="true">
-        <polyline points="-200,150 500,56 1000,151 1500,178 2000,86 2500,62 3000,157 3500,184 4000,86 4500,56 5000,151 5500,178 6000,86 6500,62 7000,157 7500,184 8000,86 8500,56 9200,96" fill="none" stroke="rgba(26,37,78,.25)" stroke-width="3" stroke-dasharray="10 12" stroke-linejoin="round" stroke-linecap="round"/>
-        <polyline id="faultProgressLine" points="-200,150 500,56 1000,151 1500,178 2000,86 2500,62 3000,157 3500,184 4000,86 4500,56 5000,151 5500,178 6000,86 6500,62 7000,157 7500,184 8000,86 8500,56 9200,96" fill="none" stroke="#9f3223" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>
-      <article class="f-panel" style="--ny:-78px;--lift:-62px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2027</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/sdc-2027.html" aria-label="SDC 2027 — view project"><span class="project-badge">SDC 2027</span><figure><div class="f-mark" aria-hidden="true"><div><strong>2027</strong><span>Seattle</span></div></div></figure><div class="f-card-copy"><p class="tile-place">Seattle</p><h2>SDC 2027</h2><p class="f-result">Now designing and building the Izmir tower for the EERI Undergraduate Seismic Design Competition in late March 2027.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:52px;--lift:42px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2026</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/anchora-tower-2026.html" aria-label="Anchora Tower — view project"><span class="project-badge">SDC 26</span><figure><img src="assets/photos/sdc-2026/anchora-cad-model-cutout.png" alt="Anchora Tower" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">Portland</p><h2>Anchora Tower</h2><p class="f-result">23rd of 47 in Architecture at Portland.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:-34px;--lift:-27px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2026</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="project-badge">Elevate and Shake 2026</span><figure><img src="assets/photos/golden-line-2026/golden-line-cad-model-cutout.png" alt="Golden Line Tower" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">BUE</p><h2>Golden Line Tower</h2><p class="f-result">1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate &amp; Shake, BUE.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:84px;--lift:67px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2025</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="project-badge">BBM 25</span><figure><img src="assets/photos/bbm-2025/bbm-2025-bridge-cutout.png" alt="Best Bridge Model" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">ERU</p><h2>Best Bridge Model</h2><p class="f-result">3rd place at ERU.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:-62px;--lift:-50px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2025</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/tori-tower-2025.html" aria-label="Tori Tower — view project"><span class="project-badge">SDC 25</span><figure><img src="assets/photos/tori-2025/tori-tower-cutout.png" alt="Tori Tower" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">Berkeley</p><h2>Tori Tower</h2><p class="f-result">12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:30px;--lift:24px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2024</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="project-badge">Engineering Leaders 2024</span><figure><img src="assets/photos/eng-leaders-2024/eng-leaders-building-cutout.png" alt="Eng. Leaders Competition" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">YLF</p><h2>Eng. Leaders Competition</h2><p class="f-result">6th of 41 at YLF · 23.88% concrete saved.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:-88px;--lift:-70px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2024</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="project-badge">BBM 24</span><figure><img src="assets/photos/bbm-2024/bbm-2024-bridge-cutout.png" alt="Best Bridge Model" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">ERU</p><h2>Best Bridge Model</h2><p class="f-result">1st place · 268.05% efficiency at ERU.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:66px;--lift:53px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2024</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="project-badge">Elevate and Shake 2024</span><figure><img src="assets/photos/pearl-2024/pearl-tower-cutout.png" alt="Pearl Tower" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">BUE</p><h2>Pearl Tower</h2><p class="f-result">2nd nationwide at Elevate &amp; Shake, BUE. 19 floors, 160 cm.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-      <article class="f-panel" style="--ny:-44px;--lift:-35px">
-        <span class="f-node" aria-hidden="true"></span><span class="f-year" aria-hidden="true">2023</span>
-        <div class="f-inner"><a class="f-card f-single" href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="project-badge">Spaghetti Bridge 23</span><figure><img src="assets/photos/spaghetti-2023/spaghetti-bridge-cutout.png" alt="Spaghetti Bridge" loading="lazy" decoding="async"></figure><div class="f-card-copy"><p class="tile-place">HTI</p><h2>Spaghetti Bridge</h2><p class="f-result">1st place · 150% efficiency at HTI.</p><span class="tile-link">View project &#8594;</span></div></a></div>
-      </article>
-     </div>
-    </div>
-    <div class="f-progress" aria-hidden="true"><i id="faultBar"></i></div>
-   </div>
-  </section>
+  <section class="diag" id="diag" aria-label="Projects along the fault line">
+ <div class="diag-sticky">
+  <div class="diag-head"><span>Follow the fault &#8599;</span><span id="diagCount">01 / 09</span>
+  <span class="diag-nav"><button type="button" id="diagPrev" aria-label="Previous project">&#8592;</button><button type="button" id="diagNext" aria-label="Next project">&#8594;</button></span></div>
+  <div class="diag-stage" id="diagStage">
+   <svg class="diag-fault" id="diagFault" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="-30,830 240,700 430,728 640,560 820,585 1030,400 1210,420 1470,235" fill="none" stroke="#9f3223" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="none" stroke="#9f3223" stroke-width="1.6"><circle cx="240" cy="700" r="11"/><circle cx="430" cy="728" r="11"/><circle cx="640" cy="560" r="11"/><circle cx="820" cy="585" r="11"/><circle cx="1030" cy="400" r="11"/><circle cx="1210" cy="420" r="11"/></g>
+    <g fill="#9f3223"><circle cx="240" cy="700" r="4.5"/><circle cx="430" cy="728" r="4.5"/><circle cx="640" cy="560" r="4.5"/><circle cx="820" cy="585" r="4.5"/><circle cx="1030" cy="400" r="4.5"/><circle cx="1210" cy="420" r="4.5"/></g>
+   </svg>
+   <article class="d-card"><a href="projects/sdc-2027.html" aria-label="SDC 2027 — view project"><span class="project-badge">SDC 2027</span><figure><div class="d-mark"><strong>2027</strong><span>Seattle</span></div></figure><div class="d-copy"><p class="tile-place">Seattle</p><h2>SDC 2027</h2><p class="d-result">Now designing and building the Izmir tower for the EERI Undergraduate Seismic Design Competition in late March 2027.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/anchora-tower-2026.html" aria-label="Anchora Tower — view project"><span class="project-badge">SDC 26</span><figure><img src="assets/photos/sdc-2026/anchora-cad-model-cutout.png" alt="Anchora Tower" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">Portland</p><h2>Anchora Tower</h2><p class="d-result">23rd of 47 in Architecture at Portland.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/golden-line-tower-2026.html" aria-label="Golden Line Tower — view project"><span class="project-badge">Elevate and Shake 2026</span><figure><img src="assets/photos/golden-line-2026/golden-line-cad-model-cutout.png" alt="Golden Line Tower" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">BUE</p><h2>Golden Line Tower</h2><p class="d-result">1st Resilience · 2nd Efficiency · 2nd Seismic at Elevate &amp; Shake, BUE.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/best-bridge-model-2025.html" aria-label="Best Bridge Model — view project"><span class="project-badge">BBM 25</span><figure><img src="assets/photos/bbm-2025/bbm-2025-bridge-cutout.png" alt="Best Bridge Model" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">ERU</p><h2>Best Bridge Model</h2><p class="d-result">3rd place at ERU.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/tori-tower-2025.html" aria-label="Tori Tower — view project"><span class="project-badge">SDC 25</span><figure><img src="assets/photos/tori-2025/tori-tower-cutout.png" alt="Tori Tower" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">Berkeley</p><h2>Tori Tower</h2><p class="d-result">12th of 54 in predictions at UC Berkeley, representing HTI and Egypt.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/eng-leaders-2024.html" aria-label="Eng. Leaders Competition — view project"><span class="project-badge">Engineering Leaders 2024</span><figure><img src="assets/photos/eng-leaders-2024/eng-leaders-building-cutout.png" alt="Eng. Leaders Competition" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">YLF</p><h2>Eng. Leaders Competition</h2><p class="d-result">6th of 41 at YLF · 23.88% concrete saved.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/best-bridge-model-2024.html" aria-label="Best Bridge Model — view project"><span class="project-badge">BBM 24</span><figure><img src="assets/photos/bbm-2024/bbm-2024-bridge-cutout.png" alt="Best Bridge Model" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">ERU</p><h2>Best Bridge Model</h2><p class="d-result">1st place · 268.05% efficiency at ERU.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/pearl-tower-2024.html" aria-label="Pearl Tower — view project"><span class="project-badge">Elevate and Shake 2024</span><figure><img src="assets/photos/pearl-2024/pearl-tower-cutout.png" alt="Pearl Tower" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">BUE</p><h2>Pearl Tower</h2><p class="d-result">2nd nationwide at Elevate &amp; Shake, BUE. 19 floors, 160 cm.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+   <article class="d-card"><a href="projects/spaghetti-bridge-2023.html" aria-label="Spaghetti Bridge — view project"><span class="project-badge">Spaghetti Bridge 23</span><figure><img src="assets/photos/spaghetti-2023/spaghetti-bridge-cutout.png" alt="Spaghetti Bridge" loading="lazy" decoding="async"></figure><div class="d-copy"><p class="tile-place">HTI</p><h2>Spaghetti Bridge</h2><p class="d-result">1st place · 150% efficiency at HTI.</p><span class="tile-link">View project &#8594;</span></div></a><span class="d-node" aria-hidden="true"></span></article>
+  </div>
+  <div class="diag-progress" aria-hidden="true"><i id="diagBar"></i></div>
+ </div>
+</section>
   <div class="wrap" style="padding:8px 0 64px">
     <p class="projects-note">Travel along the fault from Seattle 2027 back to where it started in 2023 — open any project for its result and details.</p>
     <p style="text-align:center;margin:30px 0 0"><a class="btn btn-ghost" href="index.html">&#8592; Back to home</a></p>
@@ -544,125 +545,51 @@ nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false
 document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});})();
 </script>
 
+
 <script>
 (function(){
- var section=document.getElementById('faultSection'),track=document.getElementById('faultTrack'),
-     viewport=document.getElementById('faultViewport'),count=document.getElementById('faultCount'),
-     bar=document.getElementById('faultBar'),line=document.getElementById('faultProgressLine');
- if(!section||!track)return;
- var panels=[].slice.call(track.querySelectorAll('.f-panel'));
+ var sec=document.getElementById('diag'),stage=document.getElementById('diagStage'),
+     fault=document.getElementById('diagFault'),count=document.getElementById('diagCount'),
+     bar=document.getElementById('diagBar');
+ if(!sec||!stage)return;
+ var cards=[].slice.call(stage.querySelectorAll('.d-card'));
  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- var lineLen=0;
- function buildLine(){
-   if(!line)return;
-   var W=track.scrollWidth,pts=[[-160,150]];
-   panels.forEach(function(pn,i){
-     var x=pn.offsetLeft+pn.offsetWidth/2;
-     var ny=parseFloat((pn.getAttribute('style')||'').match(/--ny:(-?[0-9.]+)px/)[1]);
-     if(i){var px=panels[i-1].offsetLeft+panels[i-1].offsetWidth/2;
-       var pny=parseFloat((panels[i-1].getAttribute('style')||'').match(/--ny:(-?[0-9.]+)px/)[1]);
-       pts.push([(px+x)/2,120+(pny+ny)/2+(i%2?36:-36)]);}
-     pts.push([x,120+ny]);
-   });
-   pts.push([W+160,96]);
-   var str=pts.map(function(q){return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');
-   var svg=line.ownerSVGElement;svg.setAttribute('viewBox','0 0 '+W+' 240');
-   svg.querySelectorAll('polyline').forEach(function(pl){pl.setAttribute('points',str);});
-   if(line.getTotalLength){lineLen=line.getTotalLength();line.style.strokeDasharray=String(lineLen);}
- }
+ if(reduced)return; /* static grid fallback */
+ document.documentElement.classList.add('diag-js');
+ var ticking=false,cur=0;
  function pad(n){return (n<10?'0':'')+n;}
- function setProgress(p){
-   p=Math.max(0,Math.min(1,p));
-   bar.style.setProperty('--fp',String(Math.max(.04,p)));
-   if(lineLen)line.style.strokeDashoffset=String(lineLen*(1-p));
-   var idx=Math.round(p*(panels.length-1));
-   count.textContent=pad(idx+1)+' / '+pad(panels.length);
-   return idx;
+ function render(){
+  ticking=false;
+  var travel=sec.offsetHeight-window.innerHeight;
+  var p=travel>0?Math.max(0,Math.min(1,-sec.getBoundingClientRect().top/travel)):0;
+  cur=p*(cards.length-1);
+  var mobile=window.innerWidth<=700;
+  var dx=mobile?58:33, dy=mobile?30:23; /* vw / vh per step along diagonal */
+  cards.forEach(function(c,i){
+   var d=i-cur, ad=Math.abs(d);
+   var scale=Math.max(.42,1-Math.min(ad,2.4)*.27);
+   var op=ad>2.6?0:Math.max(.25,1-ad*.34);
+   c.style.transform='translate(-50%,-50%) translate('+(d*dx)+'vw,'+(-d*dy)+'vh) scale('+scale+')';
+   c.style.opacity=String(op);
+   c.style.zIndex=String(100-Math.round(ad*10));
+   c.style.pointerEvents=ad<.6?'auto':'none';
+   c.setAttribute('aria-hidden',ad>2.6?'true':'false');
+  });
+  fault.style.transform='translateX('+(-p*4)+'%)';
+  count.textContent=pad(Math.round(cur)+1)+' / '+pad(cards.length);
+  bar.style.width=(4+p*96)+'%';
  }
- /* Mobile / reduced motion: native horizontal swipe with snap. */
- function swipeMode(){
-   document.documentElement.classList.remove('fault-js');
-   section.style.height='';track.style.transform='';
-   panels.forEach(function(pn){var inn=pn.querySelector('.f-inner');inn.style.transform='';inn.style.opacity='';inn.style.filter='';pn.style.zIndex='';});
- }
- var ticking=false,travel=0;
- function layout(){
-   if(reduced||window.innerWidth<=860){swipeMode();buildLine();onSwipe();return;}
-   document.documentElement.classList.add('fault-js');
-   travel=Math.max(0,track.scrollWidth-window.innerWidth);
-   section.style.height=(window.innerHeight+travel)+'px';
-   buildLine();
-   var rect=section.getBoundingClientRect();
-   targetP=smoothP=travel>0?Math.max(0,Math.min(1,-rect.top/travel)):0;
-   render(smoothP);
- }
- /* Realistic depth: distance from centre drives scale, fade, blur, tilt. */
- function applyDepth(cx,liftFactor){
-   panels.forEach(function(pn){
-     var r=pn.getBoundingClientRect();
-     var u=(r.left+r.width/2-cx)/Math.max(1,r.width); /* ~1 per panel away */
-     var t=Math.min(Math.abs(u),2.2);
-     var lift=(parseFloat((pn.getAttribute('style')||'').match(/--lift:(-?[0-9.]+)px/)[1])||0)*liftFactor;
-     var inner=pn.querySelector('.f-inner');
-     var scale=1.08-t*.27;                 /* centred large, neighbours ~.78 */
-     var rot=Math.max(-26,Math.min(26,-u*17));
-     inner.style.transform='translateY('+lift+'px) rotateY('+rot+'deg) translateZ('+(-t*190)+'px) scale('+scale+')';
-     inner.style.opacity=String(Math.max(.3,1-t*.34));
-     inner.style.filter='blur('+(t*2.4).toFixed(2)+'px) saturate('+(1-t*.22).toFixed(2)+')';
-     pn.style.zIndex=String(100-Math.round(t*20));
-     var img=pn.querySelector('.f-card img');
-     if(img)img.style.transform='translateX('+(Math.max(-1.4,Math.min(1.4,u))*26)+'px) scale('+(1.06-t*.05)+')';
-   });
- }
- var targetP=0,smoothP=0,animating=false;
- function render(p){
-   track.style.transform='translate3d('+(-p*travel)+'px,0,0)';
-   setProgress(p);
-   applyDepth(window.innerWidth/2,1);
- }
- function loop(){
-   smoothP+=(targetP-smoothP)*.085;        /* inertia, like award galleries */
-   if(Math.abs(targetP-smoothP)<.0004){smoothP=targetP;render(smoothP);animating=false;return;}
-   render(smoothP);
-   requestAnimationFrame(loop);
- }
- function update(){
-   ticking=false;
-   if(!document.documentElement.classList.contains('fault-js'))return;
-   var rect=section.getBoundingClientRect();
-   targetP=travel>0?Math.max(0,Math.min(1,-rect.top/travel)):0;
-   if(!animating){animating=true;requestAnimationFrame(loop);}
- }
- function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
- function onSwipe(){
-   if(document.documentElement.classList.contains('fault-js'))return;
-   var max=viewport.scrollWidth-viewport.clientWidth;
-   setProgress(max>0?viewport.scrollLeft/max:0);
-   if(!reduced)applyDepth(window.innerWidth/2,.5);
- }
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}}
  function goTo(i){
-   i=Math.max(0,Math.min(panels.length-1,i));
-   if(document.documentElement.classList.contains('fault-js')){
-     var top=section.offsetTop+(panels.length>1?i/(panels.length-1)*travel:0);
-     window.scrollTo({top:top,behavior:reduced?'auto':'smooth'});
-   }else{
-     panels[i].scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
-   }
+  i=Math.max(0,Math.min(cards.length-1,i));
+  var travel=sec.offsetHeight-window.innerHeight;
+  window.scrollTo({top:sec.offsetTop+travel*i/(cards.length-1),behavior:'smooth'});
  }
- function current(){
-   return parseInt(count.textContent,10)-1||0;
- }
- document.getElementById('faultPrev').addEventListener('click',function(){goTo(current()-1);});
- document.getElementById('faultNext').addEventListener('click',function(){goTo(current()+1);});
- panels.forEach(function(pn,i){
-   pn.addEventListener('focusin',function(){
-     if(document.documentElement.classList.contains('fault-js')&&Math.abs(i-current())>0)goTo(i);
-   });
- });
+ document.getElementById('diagPrev').addEventListener('click',function(){goTo(Math.round(cur)-1);});
+ document.getElementById('diagNext').addEventListener('click',function(){goTo(Math.round(cur)+1);});
  window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('resize',layout);
- viewport.addEventListener('scroll',onSwipe,{passive:true});
- layout();
+ window.addEventListener('resize',onScroll);
+ render();
 })();
 </script>
 </body>
